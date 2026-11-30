@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculateur de Loyer</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            max-width: 480px;
+            width: 100%;
+        }
+
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            font-size: 28px;
+            letter-spacing: 0.5px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #7f8c8d;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            color: #34495e;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        select, input[type="range"] {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e6ed;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        select:focus, input:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+
+        .slider-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .slider-container input[type="range"] {
+            flex: 1;
+            padding: 0;
+            border-color: #bdc3c7;
+        }
+
+        .surface-value {
+            background: #3498db;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 16px;
+            min-width: 70px;
+            text-align: center;
+        }
+
+        .result-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 16px;
+            padding: 30px;
+            margin-top: 30px;
+            text-align: center;
+            color: white;
+        }
+
+        .result-title {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .result-amount {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 15px;
+            line-height: 1;
+        }
+
+        .result-details {
+            font-size: 14px;
+            opacity: 0.95;
+        }
+
+        .price-per-m2 {
+            font-size: 12px;
+            opacity: 0.8;
+            margin-top: 5px;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 25px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .result-amount {
+                font-size: 42px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Calculateur de Loyer</h1>
+        <p class="subtitle">Estimation instantanée du loyer mensuel</p>
+
+        <div class="form-group">
+            <label for="city">Ville</label>
+            <select id="city">
+                <option value="7501" data-price="12.50">Paris</option>
+                <option value="1301" data-price="15.80">Lyon</option>
+                <option value="6901" data-price="12.20">Marseille</option>
+                <option value="3301" data-price="10.50">Bordeaux</option>
+                <option value="5901" data-price="10.80">Lille</option>
+                <option value="3701" data-price="11.20">Toulouse</option>
+                <option value="4901" data-price="9.80">Nantes</option>
+                <option value="3101" data-price="10.20">Strasbourg</option>
+                <option value="4401" data-price="9.50">Nice</option>
+                <option value="2901" data-price="10.30">Montpellier</option>
+                <option value="5601" data-price="9.20">Rennes</option>
+                <option value="3501" data-price="9.70">Le Mans</option>
+                <option value="7201" data-price="8.80">Tours</option>
+                <option value="5301" data-price="8.50">Angers</option>
+                <option value="4402" data-price="9.00">Nancy</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="surface">Surface (m²)</label>
+            <div class="slider-container">
+                <input type="range" id="surface" min="10" max="150" value="60" step="1">
+                <span class="surface-value" id="surface-value">60</span>
+            </div>
+        </div>
+
+        <div class="result-card">
+            <div class="result-title">Loyer mensuel estimé</div>
+            <div class="result-amount" id="rent-result">1 410 €</div>
+            <div class="result-details">
+                Baseé sur un prix moyen de <span id="price-value">12,50 €</span>/m²
+            </div>
+            <div class="price-per-m2" id="price-per-m2">12,50 €/m²</div>
+        </div>
+    </div>
+
+    <script>
+        const citySelect = document.getElementById('city');
+        const surfaceSlider = document.getElementById('surface');
+        const surfaceValue = document.getElementById('surface-value');
+        const rentResult = document.getElementById('rent-result');
+        const priceValue = document.getElementById('price-value');
+        const pricePerM2 = document.getElementById('price-per-m2');
+
+        function calculateRent() {
+            const selectedOption = citySelect.selectedOptions[0];
+            const pricePerM2 = parseFloat(selectedOption.dataset.price);
+            const surface = parseInt(surfaceSlider.value);
+
+            // Calculate rent (price/m² * surface)
+            const rent = pricePerM2 * surface;
+
+            // Format with space as thousands separator
+            const formattedRent = rent.toLocaleString('fr-FR', {
+                style: 'currency',
+                currency: 'EUR',
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 0
+            });
+
+            // Update display
+            rentResult.textContent = formattedRent;
+            priceValue.textContent = pricePerM2.toFixed(2) + ' €';
+            pricePerM2.textContent = pricePerM2.toFixed(2) + ' €/m²';
+        }
+
+        // Event listeners
+        citySelect.addEventListener('change', calculateRent);
+        surfaceSlider.addEventListener('input', function() {
+            surfaceValue.textContent = this.value;
+            calculateRent();
+        });
+
+        // Initial calculation
+        calculateRent();
+    </script>
+</body>
+</html>
