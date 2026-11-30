@@ -3,6 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google-site-verification" content="googlecbc6eced97002e36">
+    <meta name="google-site-verification" content="N4EbMbdBUxee34gRTIytwpsd18zg2UC0ksUcPGyIwDA">
     <title>Calculateur de Loyer</title>
     <style>
         * {
@@ -136,6 +138,40 @@
             color: white;
         }
 
+        .sources-section {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            font-size: 12px;
+            text-align: left;
+        }
+
+        .sources-title {
+            font-weight: 600;
+            margin-bottom: 10px;
+            opacity: 0.9;
+        }
+
+        .sources-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            opacity: 0.85;
+        }
+
+        .sources-list li {
+            margin-bottom: 5px;
+        }
+
+        .sources-link {
+            color: #a8dadc;
+            text-decoration: underline;
+        }
+
+        .sources-link:hover {
+            color: #e9c46a;
+        }
+
         .result-title {
             font-size: 14px;
             opacity: 0.9;
@@ -209,6 +245,14 @@
                 Baseé sur un prix moyen de <span id="price-value">12,50 €</span>/m²
             </div>
             <div class="price-per-m2" id="price-per-m2">12,50 €/m²</div>
+            <div class="sources-section">
+                <div class="sources-title">Sources du calcul</div>
+                <ul class="sources-list">
+                    <li>📊 <strong>Formule :</strong> Loyer = Prix m² × Surface</li>
+                    <li>🏙️ <strong>Prix au m² :</strong> Modèle statistique MEF/DHUP — Prédictions de loyers par commune (<a href="https://www.economie.gouv.fr" class="sources-link">Ministère de l'Économie</a>)</li>
+                    <li>📅 <strong>Périmètre :</strong> Résidences principales, données 2024</li>
+                </ul>
+            </div>
         </div>
     </div>
 
