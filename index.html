@@ -57,7 +57,7 @@
             font-size: 14px;
         }
 
-        select, input[type="range"] {
+        select, input[type="range"], input[type="text"] {
             width: 100%;
             padding: 12px 15px;
             border: 2px solid #e0e6ed;
@@ -66,10 +66,42 @@
             transition: border-color 0.3s, box-shadow 0.3s;
         }
 
-        select:focus, input:focus {
+        input[type="text"]:focus, select:focus, input:focus {
             outline: none;
             border-color: #3498db;
             box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+
+        .autocomplete-suggestions {
+            position: absolute;
+            background: white;
+            border: 1px solid #e0e6ed;
+            border-radius: 8px;
+            max-height: 200px;
+            overflow-y: auto;
+            z-index: 1000;
+            margin-top: 5px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .suggestion-item {
+            padding: 10px 15px;
+            cursor: pointer;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .suggestion-item:hover {
+            background: #f5f7fa;
+        }
+
+        .suggestion-item:last-child {
+            border-bottom: none;
+        }
+
+        .suggestion-price {
+            float: right;
+            color: #7f8c8d;
+            font-weight: 500;
         }
 
         .slider-container {
@@ -156,27 +188,10 @@
         <h1>Calculateur de Loyer</h1>
         <p class="subtitle">Estimation instantanée du loyer mensuel</p>
 
-        <div class="form-group">
-            <label for="city">Ville</label>
-            <select id="city">
-                <option value="7501" data-price="12.50">Paris</option>
-                <option value="1301" data-price="15.80">Lyon</option>
-                <option value="6901" data-price="12.20">Marseille</option>
-                <option value="3301" data-price="10.50">Bordeaux</option>
-                <option value="5901" data-price="10.80">Lille</option>
-                <option value="3701" data-price="11.20">Toulouse</option>
-                <option value="4901" data-price="9.80">Nantes</option>
-                <option value="3101" data-price="10.20">Strasbourg</option>
-                <option value="4401" data-price="9.50">Nice</option>
-                <option value="2901" data-price="10.30">Montpellier</option>
-                <option value="5601" data-price="9.20">Rennes</option>
-                <option value="3501" data-price="9.70">Le Mans</option>
-                <option value="7201" data-price="8.80">Tours</option>
-                <option value="5301" data-price="8.50">Angers</option>
-                <option value="4402" data-price="9.00">Nancy</option>
-                <option value="7601" data-price="12,04">Dieppe</option>
-                <option value="7602" data-price="14,05">Rouen</option>
-            </select>
+        <div class="form-group" style="position: relative;">
+            <label for="ville-input">Ville</label>
+            <input type="text" id="ville-input" placeholder="Tapez le nom d'une ville...">
+            <div id="suggestions" class="autocomplete-suggestions"></div>
         </div>
 
         <div class="form-group">
@@ -198,17 +213,30 @@
     </div>
 
     <script>
-        const citySelect = document.getElementById('city');
+        let citiesData = [];
+        let selectedCity = null;
+
+        const villeInput = document.getElementById('ville-input');
+        const suggestions = document.getElementById('suggestions');
         const surfaceSlider = document.getElementById('surface');
         const surfaceValue = document.getElementById('surface-value');
         const rentResult = document.getElementById('rent-result');
         const priceValue = document.getElementById('price-value');
         const pricePerM2 = document.getElementById('price-per-m2');
 
+        // Load cities from JSON
+        fetch('villes.json')
+            .then(response => response.json())
+            .then(data => {
+                citiesData = data;
+            })
+            .catch(error => {
+                console.error('Erreur lors du chargement des villes:', error);
+            });
+
         function calculateRent() {
-            const selectedOption = citySelect.selectedOptions[0];
-            const pricePerM2 = parseFloat(selectedOption.dataset.price);
             const surface = parseInt(surfaceSlider.value);
+            const pricePerM2 = selectedCity ? selectedCity.prix : 12.50;
 
             // Calculate rent (price/m² * surface)
             const rent = pricePerM2 * surface;
@@ -227,11 +255,58 @@
             pricePerM2.textContent = pricePerM2.toFixed(2) + ' €/m²';
         }
 
+        function filterCities(query) {
+            suggestions.innerHTML = '';
+
+            if (!query || citiesData.length === 0) {
+                suggestions.style.display = 'none';
+                return;
+            }
+
+            const filtered = citiesData.filter(city =>
+                city.nom.toLowerCase().includes(query.toLowerCase())
+            ).slice(0, 10); // Limit to 10 results
+
+            if (filtered.length === 0) {
+                suggestions.style.display = 'none';
+                return;
+            }
+
+            filtered.forEach(city => {
+                const item = document.createElement('div');
+                item.className = 'suggestion-item';
+                item.innerHTML = `
+                    <span>${city.nom}</span>
+                    <span class="suggestion-price">${city.prix.toFixed(2)} €/m²</span>
+                `;
+                item.addEventListener('click', () => {
+                    selectedCity = city;
+                    villeInput.value = city.nom;
+                    suggestions.innerHTML = '';
+                    suggestions.style.display = 'none';
+                    calculateRent();
+                });
+                suggestions.appendChild(item);
+            });
+
+            suggestions.style.display = 'block';
+        }
+
         // Event listeners
-        citySelect.addEventListener('change', calculateRent);
+        villeInput.addEventListener('input', function() {
+            filterCities(this.value);
+        });
+
         surfaceSlider.addEventListener('input', function() {
             surfaceValue.textContent = this.value;
             calculateRent();
+        });
+
+        // Hide suggestions when clicking outside
+        document.addEventListener('click', function(e) {
+            if (!villeInput.contains(e.target) && !suggestions.contains(e.target)) {
+                suggestions.style.display = 'none';
+            }
         });
 
         // Initial calculation
