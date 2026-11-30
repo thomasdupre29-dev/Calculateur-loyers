@@ -1,15 +1,10 @@
-<<<<<<< HEAD
-﻿
-=======
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="google-site-verification" content="googlecbc6eced97002e36">
-    <meta name="google-site-verification" content="N4EbMbdBUxee34gRTIytwpsd18zg2UC0ksUcPGyIwDA">
-    <title>Calculateur de Loyer</title>
-   <meta name="google-site-verification" content="N4EbMbdBUxee34gRTIytwpsd18zg2UC0ksUcPGyIwDA" />
+    <title>Rent Calculator</title>
     <style>
         * {
             box-sizing: border-box;
@@ -221,16 +216,104 @@
                 padding: 20px;
             }
         }
+
+        .palms-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .palm-tree {
+            position: absolute;
+            width: 80px;
+            height: 120px;
+            opacity: 0.3;
+        }
+
+        .palm-trunk {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 6px;
+            height: 60px;
+            background: white;
+            border-radius: 3px;
+            transform: translateX(-50%);
+        }
+
+        .palm-leaves {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 60px;
+            height: 0;
+            border-left: 60px solid transparent;
+            border-right: 60px solid transparent;
+            border-bottom: 70px solid white;
+            border-radius: 50% 50% 0 0;
+            transform: translateX(-50%) rotate(20deg);
+        }
+
+        .palm-tree-second {
+            bottom: 0;
+            left: 15%;
+            opacity: 0.25;
+        }
+
+        .palm-tree-second .palm-trunk {
+            height: 50px;
+        }
+
+        .palm-tree-second .palm-leaves {
+            transform: translateX(-50%) rotate(-20deg);
+        }
+
+        .palm-tree-third {
+            top: 20%;
+            right: 20%;
+            opacity: 0.2;
+        }
+
+        .palm-tree-third .palm-trunk {
+            height: 70px;
+        }
+
+        .palm-tree-third .palm-leaves {
+            transform: translateX(-50%) rotate(45deg);
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+        }
     </style>
 </head>
 <body>
+    <div class="palms-container">
+        <div class="palm-tree palm-tree-first">
+            <div class="palm-trunk"></div>
+            <div class="palm-leaves"></div>
+        </div>
+        <div class="palm-tree palm-tree-second">
+            <div class="palm-trunk"></div>
+            <div class="palm-leaves"></div>
+        </div>
+        <div class="palm-tree palm-tree-third">
+            <div class="palm-trunk"></div>
+            <div class="palm-leaves"></div>
+        </div>
+    </div>
     <div class="container">
-        <h1>Calculateur de Loyer</h1>
-        <p class="subtitle">Estimation instantanée du loyer mensuel</p>
+        <h1>Rent Calculator</h1>
+        <p class="subtitle">Instant monthly rent estimation</p>
 
         <div class="form-group" style="position: relative;">
-            <label for="ville-input">Ville</label>
-            <input type="text" id="ville-input" placeholder="Tapez le nom d'une ville...">
+            <label for="ville-input">City</label>
+            <input type="text" id="ville-input" placeholder="Type a city name...">
             <div id="suggestions" class="autocomplete-suggestions"></div>
         </div>
 
@@ -243,18 +326,18 @@
         </div>
 
         <div class="result-card">
-            <div class="result-title">Loyer mensuel estimé</div>
+            <div class="result-title">Estimated monthly rent</div>
             <div class="result-amount" id="rent-result">1 410 €</div>
             <div class="result-details">
-                Basé sur un prix moyen de <span id="price-value">12,50 €</span>/m²
+                Based on an average price of <span id="price-value">12.50 €</span>/m²
             </div>
-            <div class="price-per-m2" id="price-per-m2">12,50 €/m²</div>
+            <div class="price-per-m2" id="price-per-m2">12.50 €/m²</div>
             <div class="sources-section">
-                <div class="sources-title">Sources du calcul</div>
+                <div class="sources-title">Data Sources</div>
                 <ul class="sources-list">
-                   
-                    <li>🏙️ <strong>Prix au m² :</strong> Modèle statistique MEF/DHUP — Prédictions de loyers par commune (<a href="https://www.economie.gouv.fr" class="sources-link">Ministère de l'Économie</a>)</li>
-                    <li>📅 <strong>Périmètre :</strong> Résidences principales, données 2024</li>
+                    <li>📊 <strong>Formula</strong>: Rent = Price/m² × Surface</li>
+                    <li>🏙️ <strong>Price/m²</strong>: Statistical model MEF/DHUP — Predictions by commune (<a href="https://www.economie.gouv.fr" class="sources-link">Ministry of Economy</a>)</li>
+                    <li>📅 <strong>Scope</strong>: Primary residences, data 2024</li>
                 </ul>
             </div>
         </div>
@@ -279,7 +362,7 @@
                 citiesData = data;
             })
             .catch(error => {
-                console.error('Erreur lors du chargement des villes:', error);
+                console.error('Error loading cities:', error);
             });
 
         function calculateRent() {
@@ -362,4 +445,3 @@
     </script>
 </body>
 </html>
->>>>>>> eeab88348f4c15128dd5a4bfa485259172ed4932
