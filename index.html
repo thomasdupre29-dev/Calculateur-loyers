@@ -220,7 +220,7 @@
             }
         }
 
-        /* Palms Container */
+        /* Palms Container - GTA 6 Vice City style with dark purple silhouettes */
         .palms-container {
             position: absolute;
             top: 0;
@@ -232,214 +232,158 @@
             overflow: hidden;
         }
 
-        /* Palm Tree - Base structure */
-        .palm-tree {
+        /* Palm SVG base styles */
+        .palm-svg {
             position: absolute;
             bottom: 0;
-            left: 50%;
-            transform-origin: center bottom;
+            transition: opacity 0.3s;
         }
 
-        .palm-trunk {
-            position: absolute;
-            bottom: 0;
-            left: 50%;
-            width: 6px;
-            height: 60px;
-            background: #3a1d5c;
-            border-radius: 3px;
-            transform: translateX(-50%);
-            box-shadow: 1px 2px 4px rgba(0, 0, 0, 0.2);
-        }
-
-        /* Multiple fronds for realistic palm look */
-        .palm-frond {
-            position: absolute;
-            top: -35px;
-            left: 50%;
-            width: 12px;
-            height: 0;
-            border-left: 12px solid transparent;
-            border-right: 12px solid transparent;
-            border-bottom: 45px solid #3a1d5c;
-            border-radius: 50% 50% 0 0;
-            transform: translateX(-50%);
-            opacity: 0.9;
-        }
-
-        /* First Palm Tree - Large, left */
-        .palm-tree.palm-large {
-            bottom: -40px;
-            left: -30px;
-            width: 150px;
-            height: 200px;
-            opacity: 0.9;
+        .palm-svg.faint {
+            opacity: 0.15;
             z-index: 1;
-            transform: rotate(-5deg);
         }
 
-        .palm-large .palm-trunk {
-            width: 7px;
-            height: 80px;
-            background: #3a1d5c;
-            transform: translateX(-50%) rotate(2deg);
+        .palm-svg.medium {
+            opacity: 0.5;
+            z-index: 2;
         }
 
-        /* Multiple fronds for large palm */
-        .palm-large .palm-frond:nth-child(1) {
-            top: -45px;
-            left: 45%;
-            border-bottom-color: #3a1d5c;
-            transform: translateX(0) rotate(-10deg);
-        }
-        .palm-large .palm-frond:nth-child(2) {
-            top: -45px;
-            left: 55%;
-            border-bottom-color: #3a1d5c;
-            transform: translateX(0) rotate(10deg);
-        }
-        .palm-large .palm-frond:nth-child(3) {
-            top: -45px;
-            left: 48%;
-            border-bottom-color: #5b2a86;
-            transform: translateX(0) rotate(-25deg);
-            width: 14px;
-            border-left-width: 14px;
-            border-right-width: 14px;
-        }
-        .palm-large .palm-frond:nth-child(4) {
-            top: -45px;
-            left: 52%;
-            border-bottom-color: #5b2a86;
-            transform: translateX(0) rotate(25deg);
-            width: 14px;
-            border-left-width: 14px;
-            border-right-width: 14px;
+        .palm-svg.near {
+            opacity: 0.85;
+            z-index: 3;
         }
 
-        /* Second Palm - Medium, center */
-        .palm-tree.palm-medium {
-            bottom: 20px;
-            left: 40%;
-            width: 100px;
-            height: 150px;
-            opacity: 0.75;
-            z-index: 0;
+        .palm-svg.foreground {
+            opacity: 1;
+            z-index: 4;
         }
 
-        .palm-medium .palm-trunk {
-            width: 5px;
-            height: 55px;
-            background: #5b2a86;
-            transform: translateX(-50%) rotate(-5deg);
+        /* Palm trunk styling - dark prune colors for silhouette effect */
+        .trunk {
+            fill: #2a0a42;
+            stroke: #1a052a;
+            stroke-width: 0.5;
         }
 
-        .palm-medium .palm-frond {
-            border-bottom-color: #5b2a86;
-        }
-        .palm-medium .palm-frond:nth-child(1) {
-            top: -35px;
-            left: 50%;
-            transform: translateX(-50%) translateY(0) rotate(-15deg);
-        }
-        .palm-medium .palm-frond:nth-child(2) {
-            top: -35px;
-            left: 50%;
-            transform: translateX(-50%) translateY(0) rotate(15deg);
-        }
-        .palm-medium .palm-frond:nth-child(3) {
-            top: -30px;
-            left: 52%;
-            transform: translateX(-50%) rotate(0deg);
+        /* Palm fronds - dark purple to near-black for silhouette */
+        .frond-dark {
+            fill: #1a052a;
+            stroke: #0f031a;
+            stroke-width: 0.3;
         }
 
-        /* Third Palm - Small, right with lighter color */
-        .palm-tree.palm-small {
-            bottom: 40px;
-            left: 75%;
-            width: 80px;
-            height: 120px;
-            opacity: 0.6;
-            z-index: 0;
-            transform: rotate(10deg);
+        .frond-purple {
+            fill: #3a1d5c;
+            stroke: #2a0a42;
+            stroke-width: 0.4;
         }
 
-        .palm-small .palm-trunk {
-            width: 4px;
-            height: 45px;
-            background: #2a0a42;
-            transform: translateX(-50%) rotate(3deg);
-        }
-
-        .palm-small .palm-frond {
-            border-bottom-color: #2a0a42;
-        }
-        .palm-small .palm-frond:nth-child(1) {
-            top: -30px;
-            left: 45%;
-            transform: translateX(0) rotate(-20deg);
-        }
-        .palm-small .palm-frond:nth-child(2) {
-            top: -30px;
-            left: 55%;
-            transform: translateX(0) rotate(20deg);
-        }
-
-        /* Background palms - very faint, atmospheric */
-        .palm-faint {
-            bottom: -60px;
-            left: 10%;
-            width: 180px;
-            height: 250px;
-            opacity: 0.25;
-            z-index: -1;
-            transform: rotate(-10deg);
-        }
-
-        .palm-faint .palm-trunk {
-            background: #2a0a42;
-            height: 90px;
-            width: 5px;
-        }
-        .palm-faint .palm-frond {
-            border-bottom-color: #2a0a42;
+        .frond-deep {
+            fill: #0f031a;
+            stroke: #0a0212;
+            stroke-width: 0.2;
         }
     </style>
 </head>
 <body>
     <div class="palms-container">
-        <!-- Palm Tree 1 - Large, left */
-        <div class="palm-tree palm-large">
-            <div class="palm-trunk"></div>
-            <div class="palm-frond"></div>
-            <div class="palm-frond"></div>
-            <div class="palm-frond"></div>
-            <div class="palm-frond"></div>
-        </div>
+        <!-- Palm Tree 1 - Very faint background tree (z-index 1) -->
+        <svg class="palm-svg faint" width="120" height="200" viewBox="0 0 120 200" style="left: 15%; transform: rotate(-5deg);">
+            <g>
+                <rect x="55" y="140" width="4" height="60" rx="2" class="trunk"></rect>
+                <path d="M57 80 Q40 30 57 20 Q74 30 57 80 Z" class="frond-dark"></path>
+                <path d="M57 100 Q42 60 57 50 Q72 60 57 100 Z" class="frond-dark"></path>
+                <path d="M57 120 Q44 85 57 75 Q70 85 57 120 Z" class="frond-dark"></path>
+            </g>
+        </svg>
 
-        <!-- Palm Tree 2 - Medium, center -->
-        <div class="palm-tree palm-medium">
-            <div class="palm-trunk"></div>
-            <div class="palm-frond"></div>
-            <div class="palm-frond"></div>
-            <div class="palm-frond"></div>
-        </div>
+        <!-- Palm Tree 2 - Large background tree -->
+        <svg class="palm-svg faint" width="180" height="280" viewBox="0 0 180 280" style="left: 5%; transform: rotate(-8deg);">
+            <g>
+                <rect x="85" y="180" width="5" height="80" rx="2" class="trunk"></rect>
+                <path d="M87 110 Q60 50 87 35 Q114 50 87 110 Z" class="frond-dark"></path>
+                <path d="M87 140 Q65 90 87 75 Q109 90 87 140 Z" class="frond-dark"></path>
+                <path d="M87 160 Q70 120 87 105 Q104 120 87 160 Z" class="frond-dark"></path>
+                <path d="M87 180 Q75 145 87 130 Q100 145 87 180 Z" class="frond-dark"></path>
+            </g>
+        </svg>
 
-        <!-- Palm Tree 3 - Small, right -->
-        <div class="palm-tree palm-small">
-            <div class="palm-trunk"></div>
-            <div class="palm-frond"></div>
-            <div class="palm-frond"></div>
-        </div>
+        <!-- Palm Tree 3 - Medium tree, left side -->
+        <svg class="palm-svg medium" width="140" height="220" viewBox="0 0 140 220" style="left: 10%; transform: rotate(-3deg);">
+            <g>
+                <rect x="65" y="130" width="5" height="70" rx="2" class="trunk"></rect>
+                <path d="M67 90 Q45 40 67 25 Q89 40 67 90 Z" class="frond-purple"></path>
+                <path d="M67 110 Q50 70 67 55 Q84 70 67 110 Z" class="frond-purple"></path>
+                <path d="M67 130 Q55 95 67 80 Q79 95 67 130 Z" class="frond-purple"></path>
+                <path d="M67 150 Q60 115 67 100 Q74 115 67 150 Z" class="frond-deep"></path>
+            </g>
+        </svg>
 
-        <!-- Background palm - atmospheric -->
-        <div class="palm-tree palm-faint">
-            <div class="palm-trunk"></div>
-            <div class="palm-frond"></div>
-            <div class="palm-frond"></div>
-            <div class="palm-frond"></div>
-            <div class="palm-frond"></div>
-        </div>
+        <!-- Palm Tree 4 - Large near tree -->
+        <svg class="palm-svg near" width="160" height="250" viewBox="0 0 160 250" style="left: 25%;">
+            <g>
+                <rect x="75" y="150" width="6" height="80" rx="2" class="trunk"></rect>
+                <path d="M78 100 Q55 45 78 30 Q101 45 78 100 Z" class="frond-purple"></path>
+                <path d="M78 125 Q60 85 78 70 Q96 85 78 125 Z" class="frond-purple"></path>
+                <path d="M78 145 Q65 110 78 95 Q91 110 78 145 Z" class="frond-purple"></path>
+                <path d="M78 165 Q70 130 78 115 Q86 130 78 165 Z" class="frond-deep"></path>
+                <path d="M78 185 Q80 160 78 150 Q76 160 78 185 Z" class="frond-deep"></path>
+            </g>
+        </svg>
+
+        <!-- Palm Tree 5 - Foreground large tree (right side) -->
+        <svg class="palm-svg foreground" width="180" height="280" viewBox="0 0 180 280" style="left: 70%;">
+            <g>
+                <rect x="85" y="175" width="6" height="85" rx="2" class="trunk"></rect>
+                <path d="M88 115 Q65 55 88 38 Q111 55 88 115 Z" class="frond-purple"></path>
+                <path d="M88 140 Q68 95 88 78 Q108 95 88 140 Z" class="frond-purple"></path>
+                <path d="M88 160 Q75 125 88 108 Q101 125 88 160 Z" class="frond-purple"></path>
+                <path d="M88 180 Q78 145 88 125 Q98 145 88 180 Z" class="frond-deep"></path>
+                <path d="M88 200 Q85 170 88 155 Q91 170 88 200 Z" class="frond-deep"></path>
+            </g>
+        </svg>
+
+        <!-- Palm Tree 6 - Foreground medium tree (center-right) -->
+        <svg class="palm-svg foreground" width="150" height="220" viewBox="0 0 150 220" style="left: 55%;">
+            <g>
+                <rect x="70" y="135" width="5" height="75" rx="2" class="trunk"></rect>
+                <path d="M73 95 Q55 50 73 35 Q91 50 73 95 Z" class="frond-purple"></path>
+                <path d="M73 115 Q60 75 73 60 Q86 75 73 115 Z" class="frond-purple"></path>
+                <path d="M73 135 Q65 100 73 85 Q81 100 73 135 Z" class="frond-purple"></path>
+                <path d="M73 155 Q75 125 73 110 Q71 125 73 155 Z" class="frond-deep"></path>
+            </g>
+        </svg>
+
+        <!-- Palm Tree 7 - Foreground small tree (left) -->
+        <svg class="palm-svg foreground" width="120" height="180" viewBox="0 0 120 180" style="left: 20%;">
+            <g>
+                <rect x="55" y="115" width="4" height="60" rx="2" class="trunk"></rect>
+                <path d="M57 80 Q45 50 57 40 Q69 50 57 80 Z" class="frond-purple"></path>
+                <path d="M57 100 Q50 70 57 60 Q64 70 57 100 Z" class="frond-purple"></path>
+                <path d="M57 120 Q65 95 57 85 Q49 95 57 120 Z" class="frond-deep"></path>
+            </g>
+        </svg>
+
+        <!-- Palm Tree 8 - Distant faint silhouette -->
+        <svg class="palm-svg faint" width="100" height="160" viewBox="0 0 100 160" style="left: 40%; transform: rotate(5deg);">
+            <g>
+                <rect x="45" y="95" width="3" height="50" rx="2" class="trunk"></rect>
+                <path d="M47 70 Q35 45 47 35 Q59 45 47 70 Z" class="frond-dark"></path>
+                <path d="M47 90 Q45 65 47 55 Q49 65 47 90 Z" class="frond-dark"></path>
+            </g>
+        </svg>
+
+        <!-- Palm Tree 9 - Right edge foreground -->
+        <svg class="palm-svg foreground" width="140" height="210" viewBox="0 0 140 210" style="left: 85%;">
+            <g>
+                <rect x="65" y="130" width="5" height="70" rx="2" class="trunk"></rect>
+                <path d="M68 90 Q55 50 68 38 Q81 50 68 90 Z" class="frond-purple"></path>
+                <path d="M68 110 Q60 75 68 60 Q76 75 68 110 Z" class="frond-purple"></path>
+                <path d="M68 130 Q70 100 68 85 Q66 100 68 130 Z" class="frond-deep"></path>
+                <path d="M68 150 Q80 130 68 115 Q56 130 68 150 Z" class="frond-deep"></path>
+            </g>
+        </svg>
     </div>
 
     <div class="container">
