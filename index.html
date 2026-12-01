@@ -613,25 +613,20 @@
             }
         });
 
-        // ============= 7. CANVAS GTA 6 PALMIERS =============
+                // ============= 7. CANVAS GTA 6 PALMIERS =============
         let canvas, ctx;
 
         function initCanvas() {
             canvas = document.getElementById('palm-canvas');
             ctx = canvas.getContext('2d');
-
-            // Fixer la taille CSS du canvas
             canvas.style.width = '100%';
             canvas.style.height = '100%';
-
-            // Redimensionner et dessiner
             resizeCanvas();
         }
 
         function resizeCanvas() {
             const width = window.innerWidth || document.documentElement.clientWidth || 1;
             const height = window.innerHeight || document.documentElement.clientHeight || 1;
-
             canvas.width = width;
             canvas.height = height;
             drawScene();
@@ -648,102 +643,106 @@
             ctx.fillRect(0, 0, canvas.width, canvas.height);
         }
 
-        // Couleurs palmiers : silhouette sombre #1b1026, folios plus clairs
-        const TRUNK_COLOR = '#1b1026';   // Dark prune silhouette
-        const FROND_COLORS = ['#2c213f', '#3d2e5a']; // Foliage variations
+        const TRUNK_COLOR = '#1d0e2b';
 
-        function drawPalmTree(x, heightPercent, curveDirection = 1, trunkColor = TRUNK_COLOR, alpha = 1) {
+        function drawPalmTree(startXPercent, topHeightPercent, spanRadius, curveDir = 1, color = TRUNK_COLOR, alpha = 1) {
             ctx.save();
             ctx.globalAlpha = alpha;
 
-            const height = canvas.height * heightPercent;
-            const trunkWidthTop = 4 * (height / canvas.height);
-            const trunkWidthBase = 14 * (height / canvas.height);
-            const topX = x + (curveDirection * height * 0.25);
-            const topY = canvas.height - height;
+            const startX = canvas.width * startXPercent;
+            const topY = canvas.height * topHeightPercent;
+            const topX = startX + (curveDir * spanRadius * 0.4);
+            const totalHeight = canvas.height - topY;
 
-            // 1. Trunk (Bézier curve with natural taper)
-            ctx.fillStyle = trunkColor;
+            // 1. Trunc réaliste (quadraticCurveTo, de 12px en bas à 4px en haut)
             ctx.beginPath();
-
-            // Left edge of trunk
-            ctx.moveTo(x - trunkWidthBase / 2, canvas.height);
-            ctx.bezierCurveTo(
-                x + (curveDirection * height * 0.12) - trunkWidthTop / 2,
-                canvas.height - height * 0.5,
-                topX - trunkWidthTop / 2,
+            ctx.moveTo(startX - 6, canvas.height);
+            ctx.quadraticCurveTo(
+                startX + (curveDir * totalHeight * 0.15),
+                canvas.height - totalHeight * 0.5,
+                topX - 2,
                 topY
             );
-            // Top edge
-            ctx.lineTo(topX + trunkWidthTop / 2, topY);
-            // Right edge of trunk
-            ctx.bezierCurveTo(
-                x + (curveDirection * height * 0.12) + trunkWidthTop / 2,
-                canvas.height - height * 0.5,
-                x + trunkWidthBase / 2,
+            ctx.lineTo(topX + 2, topY);
+            ctx.quadraticCurveTo(
+                startX + (curveDir * totalHeight * 0.15) + 6,
+                canvas.height - totalHeight * 0.5,
+                startX + 6,
                 canvas.height
             );
             ctx.closePath();
+            ctx.fillStyle = color;
             ctx.fill();
 
-            // Trunk texture rings
-            ctx.strokeStyle = '#0a0512'; // Darker ring outline
-            ctx.lineWidth = 1.2;
-            const ringCount = Math.floor(height / 18);
+            // Anneaux de texture du tronc
+            ctx.strokeStyle = '#0f0717';
+            ctx.lineWidth = 1;
+            const ringCount = Math.floor(totalHeight / 20);
             for (let i = 1; i < ringCount; i++) {
                 const t = i / ringCount;
-                const rx = x + (topX - x) * t * t + (curveDirection * Math.sin(t * Math.PI) * 15);
-                const ry = canvas.height - height * t;
-                const rw = trunkWidthBase * (1 - t * 0.6);
+                const rx = startX + (topX - startX) * (t * t) + (curveDir * Math.sin(t * Math.PI) * 10);
+                const ry = canvas.height - totalHeight * t;
                 ctx.beginPath();
-                ctx.arc(rx, ry, rw / 2, 0, Math.PI);
+                ctx.arc(rx, ry, (6 * (1 - t * 0.5)), 0, Math.PI);
                 ctx.stroke();
             }
 
-            // 2. Crown - 3 depth layers
-            const layerCount = 3;
-            for (let layer = 0; layer < layerCount; layer++) {
-                const frondCount = 16;
-                const frondLength = height * (0.38 - layer * 0.12);
-                const color = layer === 0 ? FROND_COLORS[0] :
-                              layer === 1 ? FROND_COLORS[1] : trunkColor;
+            // 2. Couronne de 14 palmes (uniquement avec stroke, pas de fill)
+            const branchCount = 14;
+            for (let i = 0; i < branchCount; i++) {
+                // Répartition angulaire de -200° à +20°
+                const angleDeg = -200 + (i / (branchCount - 1)) * 220;
+                const angleRad = angleDeg * (Math.PI / 180);
 
-                for (let i = 0; i < frondCount; i++) {
-                    const angleProgress = i / (frondCount - 1);
-                    const baseAngle = (-160 + angleProgress * 340) * (Math.PI / 180);
-                    const length = frondLength * (0.75 + Math.sin(i * 1.5) * 0.25);
+                // Longueur de la palme basée sur l'envergure demandée
+                const length = spanRadius * (0.8 + Math.sin(i * 1.7) * 0.2);
 
-                    const endX = topX + Math.cos(baseAngle) * length;
-                    const droop = Math.sin(angleProgress * Math.PI) * length * 0.2 + length * 0.1;
-                    const endY = topY + Math.sin(baseAngle) * length + droop;
+                // Point d'arrivée de la branche (avec courbure de gravité)
+                const endX = topX + Math.cos(angleRad) * length;
+                const droop = Math.sin(Math.abs(angleRad)) * length * 0.15 + length * 0.25;
+                const endY = topY + Math.sin(angleRad) * length + droop;
 
-                    const cp1x = topX + Math.cos(baseAngle) * length * 0.5;
-                    const cp1y = topY + Math.sin(baseAngle) * length * 0.5 - (length * 0.25);
+                // Point de contrôle pour la courbe de Bézier de la palme
+                const cpX = topX + Math.cos(angleRad) * (length * 0.55);
+                const cpY = topY + Math.sin(angleRad) * (length * 0.55) - (length * 0.15);
+
+                // Tracer la branche principale (nervure)
+                ctx.beginPath();
+                ctx.moveTo(topX, topY);
+                ctx.quadraticCurveTo(cpX, cpY, endX, endY);
+                ctx.strokeStyle = color;
+                ctx.lineWidth = 2.5;
+                ctx.stroke();
+
+                // 3. Folioles plumeuses le long de la branche (uniquement stroke)
+                const steps = 40;
+                for (let s = 1; s <= steps; s++) {
+                    const t = s / steps;
+                    if (t < 0.1 || t > 0.98) continue;
+
+                    // Calcul de la position sur la courbe quadratique de Bézier
+                    const mt = 1 - t;
+                    const bx = mt * mt * topX + 2 * mt * t * cpX + t * t * endX;
+                    const by = mt * mt * topY + 2 * mt * t * cpY + t * t * endY;
+
+                    // Longueur de la foliole : plus longue au milieu, plus courte aux extrémités
+                    const leafletLen = (25 + 20 * Math.sin(t * Math.PI)) * (spanRadius / 180);
+
+                    // Direction perpendiculaire/vers le bas pour les folioles
+                    const sideDir = (i % 2 === 0) ? 1 : -1;
+                    const leafletEndX = bx + sideDir * (leafletLen * 0.6);
+                    const leafletEndY = by + leafletLen * 0.8;
 
                     ctx.beginPath();
-                    ctx.moveTo(topX, topY);
-                    ctx.quadraticCurveTo(cp1x, cp1y, endX, endY);
+                    ctx.moveTo(bx, by);
+                    ctx.quadraticCurveTo(
+                        bx + sideDir * (leafletLen * 0.3),
+                        by + leafletLen * 0.4,
+                        leafletEndX,
+                        leafletEndY
+                    );
                     ctx.strokeStyle = color;
-                    ctx.lineWidth = 2.5;
-                    ctx.globalAlpha = alpha * (0.9 - layer * 0.3);
-                    ctx.stroke();
-
-                    // Fine needles
-                    ctx.beginPath();
-                    ctx.strokeStyle = trunkColor;
-                    ctx.lineWidth = 1.5;
-                    ctx.globalAlpha = alpha * (0.8 - layer * 0.2);
-
-                    for (let f = 0; f < 5; f++) {
-                        const needleT = (f + 0.5) / 5;
-                        const needleX = topX + (endX - topX) * needleT;
-                        const needleY = topY + (endY - topY) * needleT;
-                        const needleLen = 2 + 3 * (1 - needleT) * (height / canvas.height);
-
-                        ctx.moveTo(needleX, needleY);
-                        ctx.lineTo(needleX - Math.sin(baseAngle) * needleLen * 0.5,
-                                   needleY + Math.cos(baseAngle) * needleLen * 0.5);
-                    }
+                    ctx.lineWidth = 1.4;
                     ctx.stroke();
                 }
             }
@@ -755,18 +754,14 @@
             ctx.clearRect(0, 0, canvas.width, canvas.height);
             drawSunsetGradient();
 
-            // Background mid-palms (layer 2/3)
-            drawPalmTree(canvas.width * 0.08, 0.42, 0.5, '#221b33', 0.55);
-            drawPalmTree(canvas.width * 0.22, 0.48, -0.3, '#221b33', 0.6);
-            drawPalmTree(canvas.width * 0.88, 0.45, -0.4, '#221b33', 0.5);
+            // 1. Palmier moyen à gauche (x = 18%, sommet à 38%, envergure 160px)
+            drawPalmTree(0.18, 0.38, 160, 0.6, '#251235', 0.85);
 
-            // Middle palms (layer 1/3)
-            drawPalmTree(canvas.width * 0.15, 0.58, 0.7, '#1b1026', 0.8);
-            drawPalmTree(canvas.width * 0.75, 0.65, -0.6, '#1b1026', 0.85);
+            // 2. Palmier moyen un peu plus à gauche/centre (x = 62%, sommet à 52%, envergure 130px, couleur brumeuse #4a2559)
+            drawPalmTree(0.62, 0.52, 130, -0.4, '#4a2559', 0.7);
 
-            // Main foreground palms (layer 0/3 - closest)
-            drawPalmTree(canvas.width * 0.12, 0.78, 0.9, TRUNK_COLOR, 1.0);
-            drawPalmTree(canvas.width * 0.78, 0.85, -0.8, TRUNK_COLOR, 1.0);
+            // 3. Grand palmier à droite (x = 78%, sommet à 22%, envergure 220px)
+            drawPalmTree(0.78, 0.22, 220, -0.8, TRUNK_COLOR, 1.0);
         }
 
         // Initialiser le canvas quand le DOM est prêt
