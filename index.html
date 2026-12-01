@@ -32,12 +32,9 @@
         }
 
         .container {
-            background: rgba(255, 255, 255, 0.92);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.4);
+            background: white;
             border-radius: 16px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
             padding: 40px;
             max-width: 480px;
             width: 100%;
@@ -78,58 +75,13 @@
             border: 2px solid #e0e6ed;
             border-radius: 8px;
             font-size: 16px;
-            transition: all 0.2s ease;
+            transition: border-color 0.3s, box-shadow 0.3s;
         }
 
         input[type="text"]:focus, select:focus, input:focus, select#quartier-select:focus {
             outline: none;
             border-color: #3498db;
             box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
-        }
-
-        /* Boutons de surface rapides */
-        .surface-quick-buttons {
-            display: flex;
-            gap: 8px;
-            margin-top: 10px;
-        }
-
-        .surface-btn {
-            flex: 1;
-            background: #f1f5f9;
-            border: 1px solid #cbd5e1;
-            border-radius: 6px;
-            padding: 6px 4px;
-            font-size: 13px;
-            font-weight: 600;
-            color: #475569;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            text-align: center;
-        }
-
-        .surface-btn:hover {
-            background: #e2e8f0;
-            border-color: #94a3b8;
-            color: #1e293b;
-        }
-
-        .surface-btn.active {
-            background: #3498db;
-            color: white;
-            border-color: #2980b9;
-        }
-
-        .surface-labels {
-            display: flex;
-            gap: 8px;
-            margin-top: 6px;
-            justify-content: space-around;
-        }
-
-        .surface-label {
-            font-size: 11px;
-            color: #64748b;
         }
 
         .autocomplete-suggestions {
@@ -270,113 +222,79 @@
             opacity: 0.9;
         }
 
-        /* Classement discret des loyers */
-        .loyers-classement {
-            margin-top: 25px;
-            padding-top: 20px;
+        /* Palmarès des loyers */
+        .palmares-section {
+            margin-top: 30px;
+            padding-top: 25px;
             border-top: 1px solid rgba(0, 0, 0, 0.1);
-            font-size: 13px;
-            color: #555;
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
         }
 
-        .classement-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 12px;
-            cursor: pointer;
-        }
-
-        .classement-title {
-            font-weight: 600;
+        .palmares-section h3 {
+            font-size: 16px;
             color: #2c3e50;
-            font-size: 14px;
-        }
-
-        .classement-toggle {
-            font-size: 12px;
-            color: #7f8c8d;
-            transition: transform 0.3s;
-        }
-
-        .classement-toggle.open {
-            transform: rotate(180deg);
-        }
-
-        .classement-content {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.4s ease;
-        }
-
-        .classement-content.expansion {
-            max-height: 300px;
-        }
-
-        .classement-inner {
+            margin-bottom: 12px;
             display: flex;
-            gap: 15px;
-        }
-
-        .classement-column {
-            flex: 1;
-        }
-
-        .classement-col-title {
-            font-weight: 600;
-            color: #7f8c8d;
-            text-transform: uppercase;
-            font-size: 11px;
-            margin-bottom: 8px;
-            letter-spacing: 0.5px;
-        }
-
-        .classement-divider {
-            width: 1px;
-            background: rgba(0, 0, 0, 0.1);
-            margin: 0 10px;
-        }
-
-        .classement-item {
-            display: flex;
-            transition: all 0.2s ease;
-        }
-
-        .classement-item:hover {
-            background: rgba(0, 0, 0, 0.02);
-        }
             align-items: center;
             gap: 8px;
-            padding: 6px 0;
-            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
         }
 
-        .classement-item:last-child {
+        .palmares-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        .palmares-table th,
+        .palmares-table td {
+            text-align: left;
+            padding: 8px 6px;
+            border-bottom: 1px solid #e0e6ed;
+        }
+
+        .palmares-table th {
+            color: #7f8c8d;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 11px;
+        }
+
+        .palmares-table td:first-child {
+            font-weight: 700;
+            color: #e74c3c;
+            width: 25px;
+        }
+
+        .prix-bold {
+            font-weight: 700;
+            color: #2c3e50;
+        }
+
+        .estime {
+            color: #27ae60;
+            font-weight: 600;
+        }
+
+        .palmares-table tr:hover {
+            background: #e8f4fd;
+        }
+
+        .palmares-table tr:last-child td {
             border-bottom: none;
         }
 
-        .cl-rank {
+        .source {
+            font-size: 11px;
             color: #7f8c8d;
-            font-weight: 600;
-            min-width: 20px;
+            margin-top: 15px;
+            text-align: center;
         }
 
-        .cl-name {
-            flex: 1;
+        .palmares-row:hover {
             cursor: pointer;
-            color: #2c3e50;
-        }
-
-        .cl-name:hover {
-            text-decoration: underline;
-            color: #3498db;
-        }
-
-        .cl-prix {
-            color: #e74c3c;
-            font-weight: 600;
-            min-width: 70px;
-            text-align: right;
+            background: #e8f4fd;
         }
 
         @media (max-width: 480px) {
@@ -392,17 +310,17 @@
                 font-size: 42px;
             }
 
-            .loyers-classement {
+            .palmares-section {
+                padding: 15px;
+            }
+
+            .palmares-table {
                 font-size: 12px;
             }
 
-            .classement-inner {
-                flex-direction: column;
-                gap: 10px;
-            }
-
-            .classement-divider {
-                margin: 15px 0;
+            .palmares-table th,
+            .palmares-table td {
+                padding: 6px 4px;
             }
         }
 
@@ -410,47 +328,6 @@
             .container {
                 padding: 20px;
             }
-        }
-
-        /* Onglets Top 10 loyers */
-        .tab-container {
-            display: flex;
-            gap: 8px;
-            margin-bottom: 15px;
-        }
-
-        .tab-btn {
-            flex: 1;
-            background: #f1f5f9;
-            border: 1px solid #cbd5e1;
-            border-radius: 8px;
-            padding: 8px 12px;
-            font-size: 13px;
-            font-weight: 600;
-            color: #475569;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            text-align: center;
-        }
-
-        .tab-btn:hover {
-            background: #e2e8f0;
-            border-color: #94a3b8;
-            color: #1e293b;
-        }
-
-        .tab-btn.active {
-            background: #3498db;
-            color: white;
-            border-color: #2980b9;
-        }
-
-        .classement-item {
-            cursor: pointer;
-        }
-
-        .classement-item:hover {
-            background: rgba(0, 0, 0, 0.05);
         }
     </style>
 </head>
@@ -473,18 +350,6 @@
                 <input type="range" id="surface" min="10" max="150" value="60" step="1">
                 <span class="surface-value" id="surface-value">60</span>
             </div>
-            <div class="surface-quick-buttons">
-                <button class="surface-btn" data-size="20">20</button>
-                <button class="surface-btn" data-size="40">40</button>
-                <button class="surface-btn" data-size="60">60</button>
-                <button class="surface-btn" data-size="85">85</button>
-            </div>
-            <div class="surface-labels">
-                <span class="surface-label">T1</span>
-                <span class="surface-label">T2</span>
-                <span class="surface-label">T3</span>
-                <span class="surface-label">T4</span>
-            </div>
         </div>
 
         <div class="quartier-section">
@@ -498,33 +363,44 @@
             <div class="result-title">Loyer mensuel estimé</div>
             <div class="result-amount" id="rent-result">1 410 €</div>
             <div class="result-details">
-                Ville: <span id="city-name">Moyenne par défaut</span><br>
-                Surface: <span id="surface-display">60</span> m²
+                Basé sur un prix moyen de <span id="price-value">12,50 €</span>/m²
             </div>
-            <div class="price-per-m2" id="price-per-m2">12,50 €/m² (taux moyen France 2024)</div>
+            <div class="price-per-m2" id="price-per-m2">12,50 €/m²</div>
             <div class="sources-section">
                 <div class="sources-title">Sources de données</div>
                 <ul class="sources-list">
+                    <li>📊 <strong>Formule</strong> : Loyer = Prix/m² × Surface</li>
                     <li>🏙️ <strong>Prix/m²</strong> : Modèle statistique MEF/DHUP — Prédictions par commune (<a href="https://www.economie.gouv.fr" class="sources-link">Ministère de l'Économie</a>)</li>
                     <li>📅 <strong>Portée</strong> : Résidences principales, données 2024</li>
                 </ul>
             </div>
         </div>
 
-        <!-- Classement discret des loyers -->
-        <div class="loyers-classement" id="loyers-classement">
-            <div class="classement-header">
-                <span class="classement-title">🔝 Top 10 loyers France</span>
-                <span class="classement-toggle" id="classement-toggle">▼</span>
+        <!-- Palmarès des loyers -->
+        <div class="palmares-section">
+            <h3>🏆 Palmarès des loyers en France (Top 10)</h3>
+
+            <div style="overflow-x: auto;">
+                <table class="palmares-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Ville (Département)</th>
+                            <th>Prix/m²</th>
+                            <th>Estimation 50m²</th>
+                            <th>#</th>
+                            <th>Ville (Département)</th>
+                            <th>Prix/m²</th>
+                            <th>Estimation 50m²</th>
+                        </tr>
+                    </thead>
+                    <tbody id="palmais-table-body">
+                        <!-- Rempli par JavaScript -->
+                    </tbody>
+                </table>
             </div>
-            <div class="classement-content" id="classement-content">
-                <!-- Onglets -->
-                <div class="tab-container">
-                    <button class="tab-btn active" id="tab-chers">PLUS CHERS</button>
-                    <button class="tab-btn" id="tab-mers">MOINS CHERS</button>
-                </div>
-                <div id="tab-content"></div>
-            </div>
+
+            <p class="source">Villes de plus de 7 500 habitants — Données : Carte des loyers (data.gouv.fr)</p>
         </div>
     </div>
 
@@ -558,138 +434,7 @@
                 communesData = [];
             });
 
-        // ============= 3. QUARTIERS =============
-        let quartiersData = {};
-        fetch('quartiers.json')
-            .then(response => response.json())
-            .then(data => {
-                quartiersData = data;
-            })
-            .catch(error => {
-                console.error('Error loading quartiers:', error);
-                quartiersData = {};
-            });
-
-        function chargerQuartiersPourVille(villeNom) {
-            // Rechercher dans quartiers.json par nom de ville
-            const quartiersVille = quartiersData[villeNom];
-
-            if (quartiersVille && quartiersVille.length > 0) {
-                quartierSelect.style.display = 'block';
-                quartierLabel.style.display = 'block';
-                quartierSelect.innerHTML = '<option value="">Tous quartiers (Moyenne)</option>';
-                quartiersVille.forEach(q => {
-                    const option = document.createElement('option');
-                    option.value = q.nom;
-                    option.textContent = q.nom;
-                    quartierSelect.appendChild(option);
-                });
-                quartierSelect.disabled = false;
-                selectedQuartier = null;
-            } else {
-                quartierSelect.style.display = 'none';
-                quartierLabel.style.display = 'none';
-                quartierSelect.disabled = true;
-                selectedQuartier = null;
-            }
-        }
-
-        quartierSelect.addEventListener('change', function() {
-            const nomQuartier = this.value;
-            if (!nomQuartier || nomQuartier === 'Tous quartiers (Moyenne)') {
-                selectedQuartier = null;
-            } else {
-                const q = quartiersData[selectedCity.nom]?.find(x => x.nom === nomQuartier);
-                selectedQuartier = q || null;
-            }
-            calculateRent();
-        });
-
-        // ============= 4. CALCUL DU LOYER =============
-        function updateCityDisplay() {
-            const cityNameEl = document.getElementById('city-name');
-            if (selectedCity) {
-                cityNameEl.textContent = selectedCity.nom;
-            } else {
-                cityNameEl.textContent = 'Moyenne par défaut';
-            }
-            document.getElementById('surface-display').textContent = parseInt(surfaceSlider.value);
-        }
-
-        function calculateRent() {
-            const surface = parseInt(surfaceSlider.value);
-            const basePrice = selectedCity ? selectedCity.prix : pricePerM2Default;
-
-            const quartierCoefficient = selectedQuartier ? selectedQuartier.ratio : 1.0;
-            const adjustedPrice = basePrice * quartierCoefficient;
-
-            const rent = adjustedPrice * surface;
-
-            const formattedRent = rent.toLocaleString('fr-FR', {
-                style: 'currency',
-                currency: 'EUR',
-                minimumFractionDigits: 0,
-                maximumFractionDigits: 0
-            });
-
-            rentResult.textContent = formattedRent;
-            pricePerM2El.textContent = adjustedPrice.toFixed(2) + ' €/m²';
-            updateCityDisplay();
-        }
-
-        // ============= 5. BOUTONS DE SURFACE RAPIDE =============
-        document.querySelectorAll('.surface-btn').forEach(btn => {
-            btn.addEventListener('click', function() {
-                const size = parseInt(this.dataset.size);
-                surfaceSlider.value = size;
-                surfaceValue.textContent = size;
-                calculateRent();
-                document.querySelectorAll('.surface-btn').forEach(b => b.classList.remove('active'));
-                this.classList.add('active');
-            });
-        });
-
-        // ============= 6. PARAMÈTRES URL =============
-        function updateUrlParams() {
-            if (!window.history.replaceState) return;
-            const params = new URLSearchParams(window.location.search);
-            const currentState = {
-                ville: selectedCity ? selectedCity.nom : '',
-                surface: surfaceSlider.value
-            };
-            const url = new URL(window.location);
-            if (currentState.ville) {
-                url.searchParams.set('ville', currentState.ville);
-            } else {
-                url.searchParams.delete('ville');
-            }
-            url.searchParams.set('surface', currentState.surface);
-            window.history.replaceState({}, '', url);
-        }
-
-        function loadFromUrl() {
-            if (!window.history || !window.location) return;
-            const params = new URLSearchParams(window.location.search);
-            const urlVille = params.get('ville');
-            const urlSurface = parseInt(params.get('surface'));
-            if (urlSurface && !isNaN(urlSurface)) {
-                surfaceSlider.value = urlSurface;
-                surfaceValue.textContent = urlSurface;
-                document.querySelectorAll('.surface-btn').forEach(b => b.classList.remove('active'));
-                const btn = [...document.querySelectorAll('.surface-btn')].find(b => parseInt(b.dataset.size) === urlSurface);
-                if (btn) btn.classList.add('active');
-            }
-            if (urlVille) {
-                const ville = communesData.find(c => c.nom.toLowerCase() === urlVille.toLowerCase());
-                if (ville) {
-                    selectionnerVille(ville.nom);
-                }
-            }
-            updateCityDisplay();
-            updateUrlParams();
-        }
-
-        // ============= 7. CLASSEMENT DISCRET DES LOYERS =============
+        // ============= 2. VILLES (> 10 000 habitants) =============
         // Note : nbobs sert de proxy population car les données officielles d'INSEE n'ont pas été disponibles
         function afficherVilles() {
             villeInput.value = '';
@@ -784,16 +529,6 @@
         });
 
         // ============= 4. CALCUL DU LOYER =============
-        function updateCityDisplay() {
-            const cityNameEl = document.getElementById('city-name');
-            if (selectedCity) {
-                cityNameEl.textContent = selectedCity.nom;
-            } else {
-                cityNameEl.textContent = 'Moyenne par défaut';
-            }
-            document.getElementById('surface-display').textContent = parseInt(surfaceSlider.value);
-        }
-
         function calculateRent() {
             const surface = parseInt(surfaceSlider.value);
             const basePrice = selectedCity ? selectedCity.prix : pricePerM2Default;
@@ -811,114 +546,50 @@
             });
 
             rentResult.textContent = formattedRent;
-            pricePerM2El.textContent = adjustedPrice.toFixed(2) + ' €/m² (taux moyen France 2024)';
-            updateCityDisplay();
+            priceValue.textContent = adjustedPrice.toFixed(2) + ' €';
+            pricePerM2El.textContent = adjustedPrice.toFixed(2) + ' €/m²';
         }
 
-        // ============= 5. BOUTONS DE SURFACE RAPIDE =============
-        document.querySelectorAll('.surface-btn').forEach(btn => {
-            btn.addEventListener('click', function() {
-                const size = parseInt(this.dataset.size);
-                surfaceSlider.value = size;
-                surfaceValue.textContent = size;
-                calculateRent();
-                document.querySelectorAll('.surface-btn').forEach(b => b.classList.remove('active'));
-                this.classList.add('active');
-            });
-        });
-
-        // ============= 6. PARAMÈTRES URL =============
-        function updateUrlParams() {
-            if (!window.history.replaceState) return;
-            const params = new URLSearchParams(window.location.search);
-            const currentState = {
-                ville: selectedCity ? selectedCity.nom : '',
-                surface: surfaceSlider.value
-            };
-            const url = new URL(window.location);
-            if (currentState.ville) {
-                url.searchParams.set('ville', currentState.ville);
-            } else {
-                url.searchParams.delete('ville');
-            }
-            url.searchParams.set('surface', currentState.surface);
-            window.history.replaceState({}, '', url);
-        }
-
-        function loadFromUrl() {
-            if (!window.history || !window.location) return;
-            const params = new URLSearchParams(window.location.search);
-            const urlVille = params.get('ville');
-            const urlSurface = parseInt(params.get('surface'));
-            if (urlSurface && !isNaN(urlSurface)) {
-                surfaceSlider.value = urlSurface;
-                surfaceValue.textContent = urlSurface;
-                document.querySelectorAll('.surface-btn').forEach(b => b.classList.remove('active'));
-                const btn = [...document.querySelectorAll('.surface-btn')].find(b => parseInt(b.dataset.size) === urlSurface);
-                if (btn) btn.classList.add('active');
-            }
-            if (urlVille) {
-                const ville = communesData.find(c => c.nom.toLowerCase() === urlVille.toLowerCase());
-                if (ville) {
-                    selectionnerVille(ville.nom);
-                }
-            }
-            updateCityDisplay();
-            updateUrlParams();
-        }
-
-        // ============= 7. CLASSEMENT DISCRET DES LOYERS =============
-        const tabContentEl = document.getElementById('tab-content');
-        const tabChersBtn = document.getElementById('tab-chers');
-        const tabMersBtn = document.getElementById('tab-mers');
-        const classementToggle = document.getElementById('classement-toggle');
-        const classementContent = document.getElementById('classement-content');
-
-        // Stocker les données triées pour les deux catégories
-        let top10Cheres = [];
-        let top10Meres = [];
+        // ============= 5. PALMARÈS DES LOYERS (Top 10) =============
+        const palmaresTableBody = document.getElementById('palmais-table-body');
 
         function genererPalmares() {
             if (!communesData || communesData.length === 0) return;
 
-            // Filtrer > 7 500 habitants (population ou nbobs comme proxy)
-            const citiesGt7500 = communesData.filter(c => (c.population && c.population > 7500) || (!c.population && c.nbobs > 7500));
+            // Filtrer > 7 500 habitants (nbobs = proxy population, données MEF/DHUP)
+            const citiesGt7500 = communesData.filter(c => c.nbobs > 7500);
 
-            // Trier sans muter le tableau d'origine - on utilise spread [...]
-            top10Cheres = [...citiesGt7500].sort((a, b) => b.prix - a.prix).slice(0, 10);
-            top10Meres = [...citiesGt7500].sort((a, b) => a.prix - b.prix).slice(0, 10);
+            // Utiliser spread (...) pour ne pas muter le tableau d'origine
+            const top10Chere = [...citiesGt7500].sort((a, b) => b.prix - a.prix).slice(0, 10);
+            const top10Mere = [...citiesGt7500].sort((a, b) => a.prix - b.prix).slice(0, 10);
 
-            // Afficher par défaut les villes les plus chères
-            afficherClassement('chers');
-        }
+            palmaresTableBody.innerHTML = '';
 
-        function afficherClassement(type) {
-            const items = type === 'chers' ? top10Cheres : top10Meres;
-            const title = type === 'chers' ? 'PLUS CHERS' : 'MOINS CHERS';
+            for (let i = 0; i < 10; i++) {
+                const chere = top10Chere[i];
+                const mere = top10Mere[i];
 
-            tabContentEl.innerHTML = '';
+                const depC = chere.insee ? chere.insee.substring(0, 2) : '--';
+                const depM = mere.insee ? mere.insee.substring(0, 2) : '--';
+                const estC = (chere.prix * 50).toLocaleString('fr-FR', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+                const estM = (mere.prix * 50).toLocaleString('fr-FR', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
 
-            items.forEach((city, idx) => {
-                const div = document.createElement('div');
-                div.className = 'classement-item';
-                div.innerHTML = `
-                    <span class="cl-rank">${idx + 1}</span>
-                    <span class="cl-name" data-city="${city.nom}">${city.nom}</span>
-                    <span class="cl-prix">${city.prix.toFixed(2)} €/m² (${(city.prix * 60).toLocaleString('fr-FR')} € pour 60 m²)</span>
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td><strong>${i + 1}</strong></td>
+                    <td class="palmares-row" onclick="selectionnerVille('${chere.nom}', ${chere.prix})">${chere.nom} (${depC})</td>
+                    <td class="prix-bold">${chere.prix.toFixed(2)}</td>
+                    <td class="estime">${estC} €</td>
+                    <td><strong>${i + 1}</strong></td>
+                    <td class="palmares-row" onclick="selectionnerVille('${mere.nom}', ${mere.prix})">${mere.nom} (${depM})</td>
+                    <td class="prix-bold">${mere.prix.toFixed(2)}</td>
+                    <td class="estime">${estM} €</td>
                 `;
-                tabContentEl.appendChild(div);
-            });
-
-            // Ajouter les écouteurs pour le clic sur les villes
-            tabContentEl.querySelectorAll('.cl-name').forEach(el => {
-                el.addEventListener('click', function() {
-                    const nomVille = this.getAttribute('data-city');
-                    selectionnerVille(nomVille);
-                });
-            });
+                palmaresTableBody.appendChild(row);
+            }
         }
 
-        window.selectionnerVille = function(nomVille) {
+        window.selectionnerVille = function(nomVille, prixVille) {
             const ville = communesData.find(c => c.nom === nomVille);
             if (ville) {
                 villeInput.value = ville.nom;
@@ -929,31 +600,6 @@
                 document.querySelector('.result-card').scrollIntoView({ behavior: 'smooth' });
             }
         };
-
-        // Toggle classement
-        classementToggle.addEventListener('click', function() {
-            classementContent.classList.toggle('expansion');
-            if (classementContent.classList.contains('expansion')) {
-                this.classList.add('open');
-                this.textContent = '▲';
-            } else {
-                this.classList.remove('open');
-                this.textContent = '▼';
-            }
-        });
-
-        // Gestion des onglets
-        tabChersBtn.addEventListener('click', function() {
-            tabChersBtn.classList.add('active');
-            tabMersBtn.classList.remove('active');
-            afficherClassement('chers');
-        });
-
-        tabMersBtn.addEventListener('click', function() {
-            tabMersBtn.classList.add('active');
-            tabChersBtn.classList.remove('active');
-            afficherClassement('mers');
-        });
 
         // ============= 6. ÉVÉNEMENTS =============
         surfaceSlider.addEventListener('input', function() {
@@ -967,7 +613,7 @@
             }
         });
 
-        // ============= 7. CANVAS GTA 6 PALMIERS =============
+                // ============= 7. CANVAS GTA 6 PALMIERS =============
         let canvas, ctx;
 
         function initCanvas() {
@@ -1027,6 +673,19 @@
             ctx.closePath();
             ctx.fillStyle = color;
             ctx.fill();
+
+            // Anneaux de texture du tronc
+            ctx.strokeStyle = '#0f0717';
+            ctx.lineWidth = 1;
+            const ringCount = Math.floor(totalHeight / 20);
+            for (let i = 1; i < ringCount; i++) {
+                const t = i / ringCount;
+                const rx = startX + (topX - startX) * (t * t) + (curveDir * Math.sin(t * Math.PI) * 10);
+                const ry = canvas.height - totalHeight * t;
+                ctx.beginPath();
+                ctx.arc(rx, ry, (6 * (1 - t * 0.5)), 0, Math.PI);
+                ctx.stroke();
+            }
 
             // 2. Couronne de 14 palmes (uniquement avec stroke, pas de fill)
             const branchCount = 14;
@@ -1108,16 +767,13 @@
         // Initialiser le canvas quand le DOM est prêt
         document.addEventListener('DOMContentLoaded', function() {
             initCanvas();
-            loadFromUrl();
         });
 
         // Redimensionnement
         window.addEventListener('resize', resizeCanvas);
 
-        // Mettre à jour les paramètres
-        window.addEventListener('popstate', function(e) {
-            loadFromUrl();
-        });
+        // Initial render
+        calculateRent();
     </script>
 </body>
 </html>
