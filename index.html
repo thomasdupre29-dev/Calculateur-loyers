@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta name="google-adsense-account" content="ca-pub-1902078642124995">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="google-site-verification" content="googlecbc6eced97002e36">
@@ -16,7 +15,7 @@
 
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(180deg, #3a1d5c 0%, #5b2a86 40%, #ff6b9a 60%, #ff9f43 100%);
             min-height: 100vh;
             padding: 20px;
             display: flex;
@@ -231,61 +230,86 @@
 
         .palm-tree {
             position: absolute;
-            width: 80px;
-            height: 120px;
-            opacity: 0.3;
+            transform-origin: center bottom;
         }
 
         .palm-trunk {
             position: absolute;
             bottom: 0;
             left: 50%;
-            width: 6px;
-            height: 60px;
-            background: white;
-            border-radius: 3px;
-            transform: translateX(-50%);
+            width: 4px;
+            height: 50px;
+            background: #3a1d5c;
+            border-radius: 2px;
+            transform: translateX(-50%) rotate(15deg);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
         }
 
         .palm-leaves {
             position: absolute;
-            top: 0;
+            top: -30px;
             left: 50%;
-            width: 60px;
+            width: 20px;
             height: 0;
-            border-left: 60px solid transparent;
-            border-right: 60px solid transparent;
-            border-bottom: 70px solid white;
+            border-left: 20px solid transparent;
+            border-right: 20px solid transparent;
+            border-bottom: 35px solid #3a1d5c;
             border-radius: 50% 50% 0 0;
-            transform: translateX(-50%) rotate(20deg);
+            transform: translateX(-50%) scale(0.8);
+            filter: blur(0.5px);
         }
 
-        .palm-tree-second {
-            bottom: 0;
-            left: 15%;
-            opacity: 0.25;
+        .palm-tree.palm-large {
+            bottom: -30px;
+            left: -20px;
+            width: 120px;
+            height: 180px;
+            opacity: 0.85;
+            z-index: 1;
         }
 
-        .palm-tree-second .palm-trunk {
-            height: 50px;
-        }
-
-        .palm-tree-second .palm-leaves {
-            transform: translateX(-50%) rotate(-20deg);
-        }
-
-        .palm-tree-third {
-            top: 20%;
-            right: 20%;
-            opacity: 0.2;
-        }
-
-        .palm-tree-third .palm-trunk {
+        .palm-large .palm-trunk {
+            width: 5px;
             height: 70px;
+            transform: translateX(-50%) rotate(-10deg);
         }
 
-        .palm-tree-third .palm-leaves {
-            transform: translateX(-50%) rotate(45deg);
+        .palm-large .palm-leaves {
+            top: -45px;
+            border-left-width: 40px;
+            border-right-width: 40px;
+            border-bottom-width: 55px;
+            transform: translateX(-50%) rotate(-15deg) scale(0.9);
+        }
+
+        .palm-middle .palm-trunk {
+            height: 55px;
+            transform: translateX(-50%) rotate(5deg);
+            background: #5b2a86;
+        }
+
+        .palm-middle .palm-leaves {
+            border-bottom-color: #5b2a86;
+        }
+
+        .palm-far {
+            bottom: 20px;
+            right: 15%;
+            width: 80px;
+            height: 120px;
+            opacity: 0.4;
+            transform: rotate(20deg);
+            z-index: 0;
+        }
+
+        .palm-far .palm-trunk {
+            height: 45px;
+            transform: translateX(-50%) rotate(-5deg);
+            background: #3a1d5c;
+        }
+
+        .palm-far .palm-leaves {
+            border-bottom-color: #3a1d5c;
         }
 
         .container {
@@ -296,15 +320,15 @@
 </head>
 <body>
     <div class="palms-container">
-        <div class="palm-tree palm-tree-first">
+        <div class="palm-tree palm-large">
             <div class="palm-trunk"></div>
             <div class="palm-leaves"></div>
         </div>
-        <div class="palm-tree palm-tree-second">
+        <div class="palm-tree palm-middle">
             <div class="palm-trunk"></div>
             <div class="palm-leaves"></div>
         </div>
-        <div class="palm-tree palm-tree-third">
+        <div class="palm-tree palm-far">
             <div class="palm-trunk"></div>
             <div class="palm-leaves"></div>
         </div>
