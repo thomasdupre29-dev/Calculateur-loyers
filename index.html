@@ -32,9 +32,12 @@
         }
 
         .container {
-            background: white;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
             border-radius: 16px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
             padding: 40px;
             max-width: 480px;
             width: 100%;
@@ -75,13 +78,46 @@
             border: 2px solid #e0e6ed;
             border-radius: 8px;
             font-size: 16px;
-            transition: border-color 0.3s, box-shadow 0.3s;
+            transition: all 0.2s ease;
         }
 
         input[type="text"]:focus, select:focus, input:focus, select#quartier-select:focus {
             outline: none;
             border-color: #3498db;
             box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+
+        /* Boutons de surface rapides */
+        .surface-quick-buttons {
+            display: flex;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .surface-btn {
+            flex: 1;
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 6px 4px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #475569;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: center;
+        }
+
+        .surface-btn:hover {
+            background: #e2e8f0;
+            border-color: #94a3b8;
+            color: #1e293b;
+        }
+
+        .surface-btn.active {
+            background: #3498db;
+            color: white;
+            border-color: #2980b9;
         }
 
         .autocomplete-suggestions {
@@ -291,6 +327,12 @@
 
         .classement-item {
             display: flex;
+            transition: all 0.2s ease;
+        }
+
+        .classement-item:hover {
+            background: rgba(0, 0, 0, 0.02);
+        }
             align-items: center;
             gap: 8px;
             padding: 6px 0;
@@ -378,6 +420,12 @@
                 <input type="range" id="surface" min="10" max="150" value="60" step="1">
                 <span class="surface-value" id="surface-value">60</span>
             </div>
+            <div class="surface-quick-buttons">
+                <button class="surface-btn" data-size="20">20</button>
+                <button class="surface-btn" data-size="40">40</button>
+                <button class="surface-btn" data-size="60">60</button>
+                <button class="surface-btn" data-size="85">85</button>
+            </div>
         </div>
 
         <div class="quartier-section">
@@ -391,13 +439,14 @@
             <div class="result-title">Loyer mensuel estimé</div>
             <div class="result-amount" id="rent-result">1 410 €</div>
             <div class="result-details">
-                Basé sur un prix moyen de <span id="price-value">12,50 €</span>/m²
+                Ville: <span id="city-name">Moyenne par défaut</span><br>
+                Surface: <span id="surface-display">60</span> m²
             </div>
-            <div class="price-per-m2" id="price-per-m2">12,50 €/m²</div>
+            <div class="price-per-m2" id="price-per-m2">12,50 €/m² (taux moyen France 2024)</div>
+            <button class="copy-link-btn" id="copy-link-btn">📋 Copier le lien</button>
             <div class="sources-section">
                 <div class="sources-title">Sources de données</div>
                 <ul class="sources-list">
-                    <li>📊 <strong>Formule</strong> : Loyer = Prix/m² × Surface</li>
                     <li>🏙️ <strong>Prix/m²</strong> : Modèle statistique MEF/DHUP — Prédictions par commune (<a href="https://www.economie.gouv.fr" class="sources-link">Ministère de l'Économie</a>)</li>
                     <li>📅 <strong>Portée</strong> : Résidences principales, données 2024</li>
                 </ul>
@@ -551,6 +600,16 @@
         });
 
         // ============= 4. CALCUL DU LOYER =============
+        function updateCityDisplay() {
+            const cityNameEl = document.getElementById('city-name');
+            if (selectedCity) {
+                cityNameEl.textContent = selectedCity.nom;
+            } else {
+                cityNameEl.textContent = 'Moyenne par défaut';
+            }
+            document.getElementById('surface-display').textContent = parseInt(surfaceSlider.value);
+        }
+
         function calculateRent() {
             const surface = parseInt(surfaceSlider.value);
             const basePrice = selectedCity ? selectedCity.prix : pricePerM2Default;
@@ -568,11 +627,59 @@
             });
 
             rentResult.textContent = formattedRent;
-            priceValue.textContent = adjustedPrice.toFixed(2) + ' €';
-            pricePerM2El.textContent = adjustedPrice.toFixed(2) + ' €/m²';
+            pricePerM2El.textContent = adjustedPrice.toFixed(2) + ' €/m² (taux moyen France 2024)';
+            updateCityDisplay();
         }
 
-        // ============= 5. CLASSEMENT DISCRET DES LOYERS =============
+        // ============= 5. BOUTONS DE SURFACE RAPIDE =============
+        document.querySelectorAll('.surface-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const size = parseInt(this.dataset.size);
+                surfaceSlider.value = size;
+                surfaceValue.textContent = size;
+                calculateRent();
+                document.querySelectorAll('.surface-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // ============= 6. COPIER LE LIEN =============
+        const copyLinkBtn = document.getElementById('copy-link-btn');
+        copyLinkBtn.addEventListener('click', function() {
+            const params = new URLSearchParams();
+            if (selectedCity) {
+                params.set('ville', selectedCity.nom);
+            }
+            params.set('surface', surfaceSlider.value);
+            const url = window.location.pathname + '?' + params.toString();
+            navigator.clipboard.writeText(url).then(() => {
+                this.classList.add('show');
+                this.textContent = '✓ Lien copié !';
+                setTimeout(() => {
+                    this.classList.remove('show');
+                    this.textContent = '📋 Copier le lien';
+                }, 1500);
+            });
+        });
+
+        // Mettre à jour le lien si les paramètres changent
+        function updateUrlParams() {
+            const params = new URLSearchParams(window.location.search);
+            const urlVille = params.get('ville');
+            const urlSurface = parseInt(params.get('surface'));
+            if (urlSurface && urlSurface !== parseInt(surfaceSlider.value)) {
+                surfaceSlider.value = urlSurface;
+                surfaceValue.textContent = urlSurface;
+            }
+            if (urlVille) {
+                const ville = communesData.find(c => c.nom.toLowerCase() === urlVille.toLowerCase());
+                if (ville) {
+                    selectionnerVille(ville.nom);
+                }
+            }
+        }
+
+        // ============= 7. CLASSEMENT DISCRET DES LOYERS =============
         const classementChersEl = document.getElementById('classement-chers');
         const classementMersEl = document.getElementById('classement-mers');
         const classementToggle = document.getElementById('classement-toggle');
@@ -642,7 +749,7 @@
             }
         });
 
-                // ============= 7. CANVAS GTA 6 PALMIERS =============
+        // ============= 7. CANVAS GTA 6 PALMIERS =============
         let canvas, ctx;
 
         function initCanvas() {
@@ -796,6 +903,7 @@
         // Initialiser le canvas quand le DOM est prêt
         document.addEventListener('DOMContentLoaded', function() {
             initCanvas();
+            afficherVilles(); // Afficher les villes pour afficher le dropdown
         });
 
         // Redimensionnement
@@ -803,6 +911,9 @@
 
         // Initial render
         calculateRent();
+
+        // Mettre à jour les paramètres depuis l'URL
+        window.addEventListener('load', updateUrlParams);
     </script>
 </body>
 </html>
