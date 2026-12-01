@@ -502,7 +502,6 @@
                 Surface: <span id="surface-display">60</span> m²
             </div>
             <div class="price-per-m2" id="price-per-m2">12,50 €/m² (taux moyen France 2024)</div>
-            <button class="copy-link-btn" id="copy-link-btn">📋 Copier le lien</button>
             <div class="sources-section">
                 <div class="sources-title">Sources de données</div>
                 <ul class="sources-list">
@@ -559,7 +558,138 @@
                 communesData = [];
             });
 
-        // ============= 2. VILLES (> 10 000 habitants) =============
+        // ============= 3. QUARTIERS =============
+        let quartiersData = {};
+        fetch('quartiers.json')
+            .then(response => response.json())
+            .then(data => {
+                quartiersData = data;
+            })
+            .catch(error => {
+                console.error('Error loading quartiers:', error);
+                quartiersData = {};
+            });
+
+        function chargerQuartiersPourVille(villeNom) {
+            // Rechercher dans quartiers.json par nom de ville
+            const quartiersVille = quartiersData[villeNom];
+
+            if (quartiersVille && quartiersVille.length > 0) {
+                quartierSelect.style.display = 'block';
+                quartierLabel.style.display = 'block';
+                quartierSelect.innerHTML = '<option value="">Tous quartiers (Moyenne)</option>';
+                quartiersVille.forEach(q => {
+                    const option = document.createElement('option');
+                    option.value = q.nom;
+                    option.textContent = q.nom;
+                    quartierSelect.appendChild(option);
+                });
+                quartierSelect.disabled = false;
+                selectedQuartier = null;
+            } else {
+                quartierSelect.style.display = 'none';
+                quartierLabel.style.display = 'none';
+                quartierSelect.disabled = true;
+                selectedQuartier = null;
+            }
+        }
+
+        quartierSelect.addEventListener('change', function() {
+            const nomQuartier = this.value;
+            if (!nomQuartier || nomQuartier === 'Tous quartiers (Moyenne)') {
+                selectedQuartier = null;
+            } else {
+                const q = quartiersData[selectedCity.nom]?.find(x => x.nom === nomQuartier);
+                selectedQuartier = q || null;
+            }
+            calculateRent();
+        });
+
+        // ============= 4. CALCUL DU LOYER =============
+        function updateCityDisplay() {
+            const cityNameEl = document.getElementById('city-name');
+            if (selectedCity) {
+                cityNameEl.textContent = selectedCity.nom;
+            } else {
+                cityNameEl.textContent = 'Moyenne par défaut';
+            }
+            document.getElementById('surface-display').textContent = parseInt(surfaceSlider.value);
+        }
+
+        function calculateRent() {
+            const surface = parseInt(surfaceSlider.value);
+            const basePrice = selectedCity ? selectedCity.prix : pricePerM2Default;
+
+            const quartierCoefficient = selectedQuartier ? selectedQuartier.ratio : 1.0;
+            const adjustedPrice = basePrice * quartierCoefficient;
+
+            const rent = adjustedPrice * surface;
+
+            const formattedRent = rent.toLocaleString('fr-FR', {
+                style: 'currency',
+                currency: 'EUR',
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 0
+            });
+
+            rentResult.textContent = formattedRent;
+            pricePerM2El.textContent = adjustedPrice.toFixed(2) + ' €/m²';
+            updateCityDisplay();
+        }
+
+        // ============= 5. BOUTONS DE SURFACE RAPIDE =============
+        document.querySelectorAll('.surface-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const size = parseInt(this.dataset.size);
+                surfaceSlider.value = size;
+                surfaceValue.textContent = size;
+                calculateRent();
+                document.querySelectorAll('.surface-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // ============= 6. PARAMÈTRES URL =============
+        function updateUrlParams() {
+            if (!window.history.replaceState) return;
+            const params = new URLSearchParams(window.location.search);
+            const currentState = {
+                ville: selectedCity ? selectedCity.nom : '',
+                surface: surfaceSlider.value
+            };
+            const url = new URL(window.location);
+            if (currentState.ville) {
+                url.searchParams.set('ville', currentState.ville);
+            } else {
+                url.searchParams.delete('ville');
+            }
+            url.searchParams.set('surface', currentState.surface);
+            window.history.replaceState({}, '', url);
+        }
+
+        function loadFromUrl() {
+            if (!window.history || !window.location) return;
+            const params = new URLSearchParams(window.location.search);
+            const urlVille = params.get('ville');
+            const urlSurface = parseInt(params.get('surface'));
+            if (urlSurface && !isNaN(urlSurface)) {
+                surfaceSlider.value = urlSurface;
+                surfaceValue.textContent = urlSurface;
+                document.querySelectorAll('.surface-btn').forEach(b => b.classList.remove('active'));
+                const btn = [...document.querySelectorAll('.surface-btn')].find(b => parseInt(b.dataset.size) === urlSurface);
+                if (btn) btn.classList.add('active');
+            }
+            if (urlVille) {
+                const ville = communesData.find(c => c.nom.toLowerCase() === urlVille.toLowerCase());
+                if (ville) {
+                    selectionnerVille(ville.nom);
+                }
+            }
+            updateCityDisplay();
+            updateUrlParams();
+        }
+
+        // ============= 7. CLASSEMENT DISCRET DES LOYERS =============
         // Note : nbobs sert de proxy population car les données officielles d'INSEE n'ont pas été disponibles
         function afficherVilles() {
             villeInput.value = '';
@@ -697,33 +827,35 @@
             });
         });
 
-        // ============= 6. COPIER LE LIEN =============
-        const copyLinkBtn = document.getElementById('copy-link-btn');
-        copyLinkBtn.addEventListener('click', function() {
-            const params = new URLSearchParams();
-            if (selectedCity) {
-                params.set('ville', selectedCity.nom);
-            }
-            params.set('surface', surfaceSlider.value);
-            const url = window.location.pathname + '?' + params.toString();
-            navigator.clipboard.writeText(url).then(() => {
-                this.classList.add('show');
-                this.textContent = '✓ Lien copié !';
-                setTimeout(() => {
-                    this.classList.remove('show');
-                    this.textContent = '📋 Copier le lien';
-                }, 1500);
-            });
-        });
-
-        // Mettre à jour le lien si les paramètres changent
+        // ============= 6. PARAMÈTRES URL =============
         function updateUrlParams() {
+            if (!window.history.replaceState) return;
+            const params = new URLSearchParams(window.location.search);
+            const currentState = {
+                ville: selectedCity ? selectedCity.nom : '',
+                surface: surfaceSlider.value
+            };
+            const url = new URL(window.location);
+            if (currentState.ville) {
+                url.searchParams.set('ville', currentState.ville);
+            } else {
+                url.searchParams.delete('ville');
+            }
+            url.searchParams.set('surface', currentState.surface);
+            window.history.replaceState({}, '', url);
+        }
+
+        function loadFromUrl() {
+            if (!window.history || !window.location) return;
             const params = new URLSearchParams(window.location.search);
             const urlVille = params.get('ville');
             const urlSurface = parseInt(params.get('surface'));
-            if (urlSurface && urlSurface !== parseInt(surfaceSlider.value)) {
+            if (urlSurface && !isNaN(urlSurface)) {
                 surfaceSlider.value = urlSurface;
                 surfaceValue.textContent = urlSurface;
+                document.querySelectorAll('.surface-btn').forEach(b => b.classList.remove('active'));
+                const btn = [...document.querySelectorAll('.surface-btn')].find(b => parseInt(b.dataset.size) === urlSurface);
+                if (btn) btn.classList.add('active');
             }
             if (urlVille) {
                 const ville = communesData.find(c => c.nom.toLowerCase() === urlVille.toLowerCase());
@@ -731,6 +863,8 @@
                     selectionnerVille(ville.nom);
                 }
             }
+            updateCityDisplay();
+            updateUrlParams();
         }
 
         // ============= 7. CLASSEMENT DISCRET DES LOYERS =============
@@ -894,19 +1028,6 @@
             ctx.fillStyle = color;
             ctx.fill();
 
-            // Anneaux de texture du tronc
-            ctx.strokeStyle = '#0f0717';
-            ctx.lineWidth = 1;
-            const ringCount = Math.floor(totalHeight / 20);
-            for (let i = 1; i < ringCount; i++) {
-                const t = i / ringCount;
-                const rx = startX + (topX - startX) * (t * t) + (curveDir * Math.sin(t * Math.PI) * 10);
-                const ry = canvas.height - totalHeight * t;
-                ctx.beginPath();
-                ctx.arc(rx, ry, (6 * (1 - t * 0.5)), 0, Math.PI);
-                ctx.stroke();
-            }
-
             // 2. Couronne de 14 palmes (uniquement avec stroke, pas de fill)
             const branchCount = 14;
             for (let i = 0; i < branchCount; i++) {
@@ -987,17 +1108,16 @@
         // Initialiser le canvas quand le DOM est prêt
         document.addEventListener('DOMContentLoaded', function() {
             initCanvas();
-            afficherVilles(); // Afficher les villes pour afficher le dropdown
+            loadFromUrl();
         });
 
         // Redimensionnement
         window.addEventListener('resize', resizeCanvas);
 
-        // Initial render
-        calculateRent();
-
-        // Mettre à jour les paramètres depuis l'URL
-        window.addEventListener('load', updateUrlParams);
+        // Mettre à jour les paramètres
+        window.addEventListener('popstate', function(e) {
+            loadFromUrl();
+        });
     </script>
 </body>
 </html>
