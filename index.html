@@ -222,79 +222,107 @@
             opacity: 0.9;
         }
 
-        /* Palmarès des loyers */
-        .palmares-section {
-            margin-top: 30px;
-            padding-top: 25px;
+        /* Classement discret des loyers */
+        .loyers-classement {
+            margin-top: 25px;
+            padding-top: 20px;
             border-top: 1px solid rgba(0, 0, 0, 0.1);
-            background: #f8f9fa;
-            border-radius: 12px;
-            padding: 20px;
+            font-size: 13px;
+            color: #555;
         }
 
-        .palmares-section h3 {
-            font-size: 16px;
-            color: #2c3e50;
+        .classement-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
             margin-bottom: 12px;
+            cursor: pointer;
+        }
+
+        .classement-title {
+            font-weight: 600;
+            color: #2c3e50;
+            font-size: 14px;
+        }
+
+        .classement-toggle {
+            font-size: 12px;
+            color: #7f8c8d;
+            transition: transform 0.3s;
+        }
+
+        .classement-toggle.open {
+            transform: rotate(180deg);
+        }
+
+        .classement-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+
+        .classement-content.expansion {
+            max-height: 300px;
+        }
+
+        .classement-inner {
+            display: flex;
+            gap: 15px;
+        }
+
+        .classement-column {
+            flex: 1;
+        }
+
+        .classement-col-title {
+            font-weight: 600;
+            color: #7f8c8d;
+            text-transform: uppercase;
+            font-size: 11px;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .classement-divider {
+            width: 1px;
+            background: rgba(0, 0, 0, 0.1);
+            margin: 0 10px;
+        }
+
+        .classement-item {
             display: flex;
             align-items: center;
             gap: 8px;
+            padding: 6px 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
         }
 
-        .palmares-table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 13px;
-        }
-
-        .palmares-table th,
-        .palmares-table td {
-            text-align: left;
-            padding: 8px 6px;
-            border-bottom: 1px solid #e0e6ed;
-        }
-
-        .palmares-table th {
-            color: #7f8c8d;
-            font-weight: 600;
-            text-transform: uppercase;
-            font-size: 11px;
-        }
-
-        .palmares-table td:first-child {
-            font-weight: 700;
-            color: #e74c3c;
-            width: 25px;
-        }
-
-        .prix-bold {
-            font-weight: 700;
-            color: #2c3e50;
-        }
-
-        .estime {
-            color: #27ae60;
-            font-weight: 600;
-        }
-
-        .palmares-table tr:hover {
-            background: #e8f4fd;
-        }
-
-        .palmares-table tr:last-child td {
+        .classement-item:last-child {
             border-bottom: none;
         }
 
-        .source {
-            font-size: 11px;
+        .cl-rank {
             color: #7f8c8d;
-            margin-top: 15px;
-            text-align: center;
+            font-weight: 600;
+            min-width: 20px;
         }
 
-        .palmares-row:hover {
+        .cl-name {
+            flex: 1;
             cursor: pointer;
-            background: #e8f4fd;
+            color: #2c3e50;
+        }
+
+        .cl-name:hover {
+            text-decoration: underline;
+            color: #3498db;
+        }
+
+        .cl-prix {
+            color: #e74c3c;
+            font-weight: 600;
+            min-width: 70px;
+            text-align: right;
         }
 
         @media (max-width: 480px) {
@@ -310,17 +338,17 @@
                 font-size: 42px;
             }
 
-            .palmares-section {
-                padding: 15px;
-            }
-
-            .palmares-table {
+            .loyers-classement {
                 font-size: 12px;
             }
 
-            .palmares-table th,
-            .palmares-table td {
-                padding: 6px 4px;
+            .classement-inner {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .classement-divider {
+                margin: 15px 0;
             }
         }
 
@@ -376,31 +404,25 @@
             </div>
         </div>
 
-        <!-- Palmarès des loyers -->
-        <div class="palmares-section">
-            <h3>🏆 Palmarès des loyers en France (Top 10)</h3>
-
-            <div style="overflow-x: auto;">
-                <table class="palmares-table">
-                    <thead>
-                        <tr>
-                            <th>#</th>
-                            <th>Ville (Département)</th>
-                            <th>Prix/m²</th>
-                            <th>Estimation 50m²</th>
-                            <th>#</th>
-                            <th>Ville (Département)</th>
-                            <th>Prix/m²</th>
-                            <th>Estimation 50m²</th>
-                        </tr>
-                    </thead>
-                    <tbody id="palmais-table-body">
-                        <!-- Rempli par JavaScript -->
-                    </tbody>
-                </table>
+        <!-- Classement discret des loyers -->
+        <div class="loyers-classement" id="loyers-classement">
+            <div class="classement-header">
+                <span class="classement-title">🔝 Top 10 loyers France</span>
+                <span class="classement-toggle" id="classement-toggle">▼</span>
             </div>
-
-            <p class="source">Villes de plus de 7 500 habitants — Données : Carte des loyers (data.gouv.fr)</p>
+            <div class="classement-content" id="classement-content">
+                <div class="classement-inner">
+                    <div class="classement-column">
+                        <div class="classement-col-title">Plus chers</div>
+                        <div id="classement-chers"></div>
+                    </div>
+                    <div class="classement-divider"></div>
+                    <div class="classement-column">
+                        <div class="classement-col-title">Moins chers</div>
+                        <div id="classement-mers"></div>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -550,46 +572,41 @@
             pricePerM2El.textContent = adjustedPrice.toFixed(2) + ' €/m²';
         }
 
-        // ============= 5. PALMARÈS DES LOYERS (Top 10) =============
-        const palmaresTableBody = document.getElementById('palmais-table-body');
+        // ============= 5. CLASSEMENT DISCRET DES LOYERS =============
+        const classementChersEl = document.getElementById('classement-chers');
+        const classementMersEl = document.getElementById('classement-mers');
+        const classementToggle = document.getElementById('classement-toggle');
+        const classementContent = document.getElementById('classement-content');
 
         function genererPalmares() {
             if (!communesData || communesData.length === 0) return;
 
-            // Filtrer > 7 500 habitants (nbobs = proxy population, données MEF/DHUP)
-            const citiesGt7500 = communesData.filter(c => c.nbobs > 7500);
+            // Filtrer > 7 500 habitants (population ou nbobs comme proxy)
+            const citiesGt7500 = communesData.filter(c => (c.population && c.population > 7500) || (!c.population && c.nbobs > 7500));
 
-            // Utiliser spread (...) pour ne pas muter le tableau d'origine
-            const top10Chere = [...citiesGt7500].sort((a, b) => b.prix - a.prix).slice(0, 10);
-            const top10Mere = [...citiesGt7500].sort((a, b) => a.prix - b.prix).slice(0, 10);
+            // Trier sans muter le tableau d'origine
+            const top10Cheres = [...citiesGt7500].sort((a, b) => b.prix - a.prix).slice(0, 10);
+            const top10Meres = [...citiesGt7500].sort((a, b) => a.prix - b.prix).slice(0, 10);
 
-            palmaresTableBody.innerHTML = '';
-
-            for (let i = 0; i < 10; i++) {
-                const chere = top10Chere[i];
-                const mere = top10Mere[i];
-
-                const depC = chere.insee ? chere.insee.substring(0, 2) : '--';
-                const depM = mere.insee ? mere.insee.substring(0, 2) : '--';
-                const estC = (chere.prix * 50).toLocaleString('fr-FR', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
-                const estM = (mere.prix * 50).toLocaleString('fr-FR', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
-
-                const row = document.createElement('tr');
-                row.innerHTML = `
-                    <td><strong>${i + 1}</strong></td>
-                    <td class="palmares-row" onclick="selectionnerVille('${chere.nom}', ${chere.prix})">${chere.nom} (${depC})</td>
-                    <td class="prix-bold">${chere.prix.toFixed(2)}</td>
-                    <td class="estime">${estC} €</td>
-                    <td><strong>${i + 1}</strong></td>
-                    <td class="palmares-row" onclick="selectionnerVille('${mere.nom}', ${mere.prix})">${mere.nom} (${depM})</td>
-                    <td class="prix-bold">${mere.prix.toFixed(2)}</td>
-                    <td class="estime">${estM} €</td>
-                `;
-                palmaresTableBody.appendChild(row);
+            function renderList(items, container) {
+                container.innerHTML = '';
+                items.forEach((city, idx) => {
+                    const div = document.createElement('div');
+                    div.className = 'classement-item';
+                    div.innerHTML = `
+                        <span class="cl-rank">${idx + 1}</span>
+                        <span class="cl-name" onclick="selectionnerVille('${city.nom}')">${city.nom}</span>
+                        <span class="cl-prix">${city.prix.toFixed(2)} €/m²</span>
+                    `;
+                    container.appendChild(div);
+                });
             }
+
+            renderList(top10Cheres, classementChersEl);
+            renderList(top10Meres, classementMersEl);
         }
 
-        window.selectionnerVille = function(nomVille, prixVille) {
+        window.selectionnerVille = function(nomVille) {
             const ville = communesData.find(c => c.nom === nomVille);
             if (ville) {
                 villeInput.value = ville.nom;
@@ -600,6 +617,18 @@
                 document.querySelector('.result-card').scrollIntoView({ behavior: 'smooth' });
             }
         };
+
+        // Toggle classement
+        classementToggle.addEventListener('click', function() {
+            classementContent.classList.toggle('expansion');
+            if (classementContent.classList.contains('expansion')) {
+                this.classList.add('open');
+                this.textContent = '▲';
+            } else {
+                this.classList.remove('open');
+                this.textContent = '▼';
+            }
+        });
 
         // ============= 6. ÉVÉNEMENTS =============
         surfaceSlider.addEventListener('input', function() {
