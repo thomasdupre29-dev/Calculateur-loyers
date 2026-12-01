@@ -15,12 +15,18 @@
 
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(180deg, #ff6b9a 0%, #d946ef 25%, #3a1d5c 50%, #1a0a2e 75%, #0f0a19 100%);
             min-height: 100vh;
             padding: 20px;
             display: flex;
             justify-content: center;
             align-items: center;
+        }
+
+        #palm-canvas {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
         }
 
         .container {
@@ -219,172 +225,10 @@
                 padding: 20px;
             }
         }
-
-        /* Palms Container - GTA 6 Vice City style with dark purple silhouettes */
-        .palms-container {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 0;
-            overflow: hidden;
-        }
-
-        /* Palm SVG base styles */
-        .palm-svg {
-            position: absolute;
-            bottom: 0;
-            transition: opacity 0.3s;
-        }
-
-        .palm-svg.faint {
-            opacity: 0.15;
-            z-index: 1;
-        }
-
-        .palm-svg.medium {
-            opacity: 0.5;
-            z-index: 2;
-        }
-
-        .palm-svg.near {
-            opacity: 0.85;
-            z-index: 3;
-        }
-
-        .palm-svg.foreground {
-            opacity: 1;
-            z-index: 4;
-        }
-
-        /* Palm trunk styling - dark prune colors for silhouette effect */
-        .trunk {
-            fill: #2a0a42;
-            stroke: #1a052a;
-            stroke-width: 0.5;
-        }
-
-        /* Palm fronds - dark purple to near-black for silhouette */
-        .frond-dark {
-            fill: #1a052a;
-            stroke: #0f031a;
-            stroke-width: 0.3;
-        }
-
-        .frond-purple {
-            fill: #3a1d5c;
-            stroke: #2a0a42;
-            stroke-width: 0.4;
-        }
-
-        .frond-deep {
-            fill: #0f031a;
-            stroke: #0a0212;
-            stroke-width: 0.2;
-        }
     </style>
 </head>
 <body>
-    <div class="palms-container">
-        <!-- Palm Tree 1 - Very faint background tree (z-index 1) -->
-        <svg class="palm-svg faint" width="120" height="200" viewBox="0 0 120 200" style="left: 15%; transform: rotate(-5deg);">
-            <g>
-                <rect x="55" y="140" width="4" height="60" rx="2" class="trunk"></rect>
-                <path d="M57 80 Q40 30 57 20 Q74 30 57 80 Z" class="frond-dark"></path>
-                <path d="M57 100 Q42 60 57 50 Q72 60 57 100 Z" class="frond-dark"></path>
-                <path d="M57 120 Q44 85 57 75 Q70 85 57 120 Z" class="frond-dark"></path>
-            </g>
-        </svg>
-
-        <!-- Palm Tree 2 - Large background tree -->
-        <svg class="palm-svg faint" width="180" height="280" viewBox="0 0 180 280" style="left: 5%; transform: rotate(-8deg);">
-            <g>
-                <rect x="85" y="180" width="5" height="80" rx="2" class="trunk"></rect>
-                <path d="M87 110 Q60 50 87 35 Q114 50 87 110 Z" class="frond-dark"></path>
-                <path d="M87 140 Q65 90 87 75 Q109 90 87 140 Z" class="frond-dark"></path>
-                <path d="M87 160 Q70 120 87 105 Q104 120 87 160 Z" class="frond-dark"></path>
-                <path d="M87 180 Q75 145 87 130 Q100 145 87 180 Z" class="frond-dark"></path>
-            </g>
-        </svg>
-
-        <!-- Palm Tree 3 - Medium tree, left side -->
-        <svg class="palm-svg medium" width="140" height="220" viewBox="0 0 140 220" style="left: 10%; transform: rotate(-3deg);">
-            <g>
-                <rect x="65" y="130" width="5" height="70" rx="2" class="trunk"></rect>
-                <path d="M67 90 Q45 40 67 25 Q89 40 67 90 Z" class="frond-purple"></path>
-                <path d="M67 110 Q50 70 67 55 Q84 70 67 110 Z" class="frond-purple"></path>
-                <path d="M67 130 Q55 95 67 80 Q79 95 67 130 Z" class="frond-purple"></path>
-                <path d="M67 150 Q60 115 67 100 Q74 115 67 150 Z" class="frond-deep"></path>
-            </g>
-        </svg>
-
-        <!-- Palm Tree 4 - Large near tree -->
-        <svg class="palm-svg near" width="160" height="250" viewBox="0 0 160 250" style="left: 25%;">
-            <g>
-                <rect x="75" y="150" width="6" height="80" rx="2" class="trunk"></rect>
-                <path d="M78 100 Q55 45 78 30 Q101 45 78 100 Z" class="frond-purple"></path>
-                <path d="M78 125 Q60 85 78 70 Q96 85 78 125 Z" class="frond-purple"></path>
-                <path d="M78 145 Q65 110 78 95 Q91 110 78 145 Z" class="frond-purple"></path>
-                <path d="M78 165 Q70 130 78 115 Q86 130 78 165 Z" class="frond-deep"></path>
-                <path d="M78 185 Q80 160 78 150 Q76 160 78 185 Z" class="frond-deep"></path>
-            </g>
-        </svg>
-
-        <!-- Palm Tree 5 - Foreground large tree (right side) -->
-        <svg class="palm-svg foreground" width="180" height="280" viewBox="0 0 180 280" style="left: 70%;">
-            <g>
-                <rect x="85" y="175" width="6" height="85" rx="2" class="trunk"></rect>
-                <path d="M88 115 Q65 55 88 38 Q111 55 88 115 Z" class="frond-purple"></path>
-                <path d="M88 140 Q68 95 88 78 Q108 95 88 140 Z" class="frond-purple"></path>
-                <path d="M88 160 Q75 125 88 108 Q101 125 88 160 Z" class="frond-purple"></path>
-                <path d="M88 180 Q78 145 88 125 Q98 145 88 180 Z" class="frond-deep"></path>
-                <path d="M88 200 Q85 170 88 155 Q91 170 88 200 Z" class="frond-deep"></path>
-            </g>
-        </svg>
-
-        <!-- Palm Tree 6 - Foreground medium tree (center-right) -->
-        <svg class="palm-svg foreground" width="150" height="220" viewBox="0 0 150 220" style="left: 55%;">
-            <g>
-                <rect x="70" y="135" width="5" height="75" rx="2" class="trunk"></rect>
-                <path d="M73 95 Q55 50 73 35 Q91 50 73 95 Z" class="frond-purple"></path>
-                <path d="M73 115 Q60 75 73 60 Q86 75 73 115 Z" class="frond-purple"></path>
-                <path d="M73 135 Q65 100 73 85 Q81 100 73 135 Z" class="frond-purple"></path>
-                <path d="M73 155 Q75 125 73 110 Q71 125 73 155 Z" class="frond-deep"></path>
-            </g>
-        </svg>
-
-        <!-- Palm Tree 7 - Foreground small tree (left) -->
-        <svg class="palm-svg foreground" width="120" height="180" viewBox="0 0 120 180" style="left: 20%;">
-            <g>
-                <rect x="55" y="115" width="4" height="60" rx="2" class="trunk"></rect>
-                <path d="M57 80 Q45 50 57 40 Q69 50 57 80 Z" class="frond-purple"></path>
-                <path d="M57 100 Q50 70 57 60 Q64 70 57 100 Z" class="frond-purple"></path>
-                <path d="M57 120 Q65 95 57 85 Q49 95 57 120 Z" class="frond-deep"></path>
-            </g>
-        </svg>
-
-        <!-- Palm Tree 8 - Distant faint silhouette -->
-        <svg class="palm-svg faint" width="100" height="160" viewBox="0 0 100 160" style="left: 40%; transform: rotate(5deg);">
-            <g>
-                <rect x="45" y="95" width="3" height="50" rx="2" class="trunk"></rect>
-                <path d="M47 70 Q35 45 47 35 Q59 45 47 70 Z" class="frond-dark"></path>
-                <path d="M47 90 Q45 65 47 55 Q49 65 47 90 Z" class="frond-dark"></path>
-            </g>
-        </svg>
-
-        <!-- Palm Tree 9 - Right edge foreground -->
-        <svg class="palm-svg foreground" width="140" height="210" viewBox="0 0 140 210" style="left: 85%;">
-            <g>
-                <rect x="65" y="130" width="5" height="70" rx="2" class="trunk"></rect>
-                <path d="M68 90 Q55 50 68 38 Q81 50 68 90 Z" class="frond-purple"></path>
-                <path d="M68 110 Q60 75 68 60 Q76 75 68 110 Z" class="frond-purple"></path>
-                <path d="M68 130 Q70 100 68 85 Q66 100 68 130 Z" class="frond-deep"></path>
-                <path d="M68 150 Q80 130 68 115 Q56 130 68 150 Z" class="frond-deep"></path>
-            </g>
-        </svg>
-    </div>
+    <canvas id="palm-canvas"></canvas>
 
     <div class="container">
         <h1>Rent Calculator</h1>
@@ -421,6 +265,132 @@
             </div>
         </div>
     </div>
+
+    <script>
+        const canvas = document.getElementById('palm-canvas');
+        const ctx = canvas.getContext('2d');
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            drawScene();
+        }
+
+        function drawSunsetGradient() {
+            const gradient = ctx.createLinearGradient(0, 0, 0, canvas.height);
+            gradient.addColorStop(0, '#ff5ca8');
+            gradient.addColorStop(0.35, '#8b2fc9');
+            gradient.addColorStop(0.6, '#ff9e6d');
+            gradient.addColorStop(1, '#ffd28c');
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+        }
+
+        function drawPalmTree(x, heightPercent, scale, transparency) {
+            const height = canvas.height * heightPercent;
+            const trunkWidthTop = 4 * scale;
+            const trunkWidthBase = 14 * scale;
+
+            // Trunk - bezier curve
+            ctx.beginPath();
+            ctx.moveTo(x, canvas.height);
+            ctx.bezierCurveTo(
+                x - trunkWidthBase/2, canvas.height - height * 0.7,
+                x - trunkWidthTop/2, canvas.height - height * 0.85,
+                x, canvas.height - height
+            );
+            ctx.lineTo(x + trunkWidthTop/2, canvas.height - height * 0.85);
+            ctx.lineTo(x + trunkWidthBase/2, canvas.height - height * 0.7);
+            ctx.closePath();
+            ctx.fillStyle = '#1b1026';
+            ctx.globalAlpha = transparency;
+            ctx.fill();
+
+            // Palms (10-12 per tree)
+            const palmCount = Math.floor(10 + Math.random() * 3);
+            const centerY = canvas.height - height;
+            const spreadRadius = height * 0.35;
+
+            for (let i = 0; i < palmCount; i++) {
+                // Angle distribution between -160° and 180°
+                const angle = -160 + (i * 320 / (palmCount - 1));
+                const radian = angle * Math.PI / 180;
+
+                // Starting point from trunk top
+                const startX = x + Math.cos(radian) * trunkWidthTop;
+                const startY = centerY;
+
+                // Control points for curved palm
+                const cp1x = startX + Math.cos(radian) * spreadRadius * 0.3;
+                const cp1y = startY - spreadRadius * 0.15;
+                const cp2x = startX + Math.cos(radian - radian * 0.2) * spreadRadius * 0.6;
+                const cp2y = startY - spreadRadius * 0.4;
+                const endX = startX + Math.cos(radian - radian * 0.1) * spreadRadius * 0.9;
+                const endY = startY + spreadRadius * 0.3;
+
+                // Leaf feathering
+                const featherCount = Math.floor(35 + Math.random() * 10);
+                const featherLength = 20 * scale;
+
+                ctx.beginPath();
+                ctx.moveTo(startX, startY);
+                ctx.bezierCurveTo(cp1x, cp1y, cp2x, cp2y, endX, endY);
+
+                // Add feathered edges
+                for (let f = 1; f < featherCount; f++) {
+                    const t = f / featherCount;
+                    const offset = 1.5 + 1 * Math.sin(t * Math.PI) * scale;
+
+                    const edgeX = startX + (endX - startX) * t + Math.sin(radian) * offset;
+                    const edgeY = startY + (endY - startY) * t;
+
+                    if (f === 1) ctx.lineTo(edgeX, edgeY);
+                    else ctx.lineTo(edgeX, edgeY);
+                }
+
+                ctx.closePath();
+                ctx.fillStyle = '#1b1026';
+                ctx.globalAlpha = transparency;
+                ctx.fill();
+
+                // Fine needles along the spine
+                ctx.beginPath();
+                ctx.strokeStyle = '#1b1026';
+                ctx.globalAlpha = transparency;
+                ctx.lineWidth = 1.5 + 1 * Math.sin(t * Math.PI) * scale;
+
+                for (let f = 0; f < 5; f++) {
+                    const needleT = (f + 0.5) / 5;
+                    const needleX = startX + (endX - startX) * needleT;
+                    const needleY = startY + (endY - startY) * needleT;
+                    const needleLen = 2 + 3 * (1 - needleT) * scale;
+
+                    ctx.moveTo(needleX, needleY);
+                    ctx.lineTo(needleX - Math.sin(radian) * needleLen * 0.5,
+                               needleY + Math.cos(radian) * needleLen * 0.5);
+                }
+                ctx.stroke();
+            }
+        }
+
+        function drawScene() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            drawSunsetGradient();
+
+            // Draw 3 palms
+            // Large palm on right (75% height)
+            drawPalmTree(canvas.width * 0.75, 0.75, 1, 1);
+
+            // Medium palm on left (55% height)
+            drawPalmTree(canvas.width * 0.25, 0.55, 0.85, 1);
+
+            // Small translucent background palm (35% height)
+            drawPalmTree(canvas.width * 0.5, 0.35, 0.6, 0.3);
+        }
+
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+    </script>
 
     <script>
         let citiesData = [];
