@@ -3,9 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="google-adsense-account" content="ca-pub-1902078642124995">
-    <meta name="google-site-verification" content="googlecbc6eced97002e36">
     <meta name="google-adsense-account" content="ca-pub-1902078642124995" data-ad-client="ca-pub-1902078642124995">
+    <meta name="google-site-verification" content="googlecbc6eced97002e36">
     <title>Rent Calculator</title>
     <style>
         * {
@@ -31,6 +30,8 @@
             padding: 40px;
             max-width: 480px;
             width: 100%;
+            position: relative;
+            z-index: 10;
         }
 
         h1 {
@@ -219,6 +220,7 @@
             }
         }
 
+        /* Palms Container */
         .palms-container {
             position: absolute;
             top: 0;
@@ -227,10 +229,14 @@
             height: 100%;
             pointer-events: none;
             z-index: 0;
+            overflow: hidden;
         }
 
+        /* Palm Tree - Base structure */
         .palm-tree {
             position: absolute;
+            bottom: 0;
+            left: 50%;
             transform-origin: center bottom;
         }
 
@@ -238,102 +244,204 @@
             position: absolute;
             bottom: 0;
             left: 50%;
-            width: 4px;
-            height: 50px;
+            width: 6px;
+            height: 60px;
             background: #3a1d5c;
-            border-radius: 2px;
-            transform: translateX(-50%) rotate(15deg);
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            border-radius: 3px;
+            transform: translateX(-50%);
+            box-shadow: 1px 2px 4px rgba(0, 0, 0, 0.2);
         }
 
-        .palm-leaves {
+        /* Multiple fronds for realistic palm look */
+        .palm-frond {
             position: absolute;
-            top: -30px;
+            top: -35px;
             left: 50%;
-            width: 20px;
+            width: 12px;
             height: 0;
-            border-left: 20px solid transparent;
-            border-right: 20px solid transparent;
-            border-bottom: 35px solid #3a1d5c;
+            border-left: 12px solid transparent;
+            border-right: 12px solid transparent;
+            border-bottom: 45px solid #3a1d5c;
             border-radius: 50% 50% 0 0;
-            transform: translateX(-50%) scale(0.8);
-            filter: blur(0.5px);
+            transform: translateX(-50%);
+            opacity: 0.9;
         }
 
+        /* First Palm Tree - Large, left */
         .palm-tree.palm-large {
-            bottom: -30px;
-            left: -20px;
-            width: 120px;
-            height: 180px;
-            opacity: 0.85;
+            bottom: -40px;
+            left: -30px;
+            width: 150px;
+            height: 200px;
+            opacity: 0.9;
             z-index: 1;
+            transform: rotate(-5deg);
         }
 
         .palm-large .palm-trunk {
-            width: 5px;
-            height: 70px;
-            transform: translateX(-50%) rotate(-10deg);
+            width: 7px;
+            height: 80px;
+            background: #3a1d5c;
+            transform: translateX(-50%) rotate(2deg);
         }
 
-        .palm-large .palm-leaves {
+        /* Multiple fronds for large palm */
+        .palm-large .palm-frond:nth-child(1) {
             top: -45px;
-            border-left-width: 40px;
-            border-right-width: 40px;
-            border-bottom-width: 55px;
-            transform: translateX(-50%) rotate(-15deg) scale(0.9);
+            left: 45%;
+            border-bottom-color: #3a1d5c;
+            transform: translateX(0) rotate(-10deg);
         }
-
-        .palm-middle .palm-trunk {
-            height: 55px;
-            transform: translateX(-50%) rotate(5deg);
-            background: #5b2a86;
+        .palm-large .palm-frond:nth-child(2) {
+            top: -45px;
+            left: 55%;
+            border-bottom-color: #3a1d5c;
+            transform: translateX(0) rotate(10deg);
         }
-
-        .palm-middle .palm-leaves {
+        .palm-large .palm-frond:nth-child(3) {
+            top: -45px;
+            left: 48%;
             border-bottom-color: #5b2a86;
+            transform: translateX(0) rotate(-25deg);
+            width: 14px;
+            border-left-width: 14px;
+            border-right-width: 14px;
+        }
+        .palm-large .palm-frond:nth-child(4) {
+            top: -45px;
+            left: 52%;
+            border-bottom-color: #5b2a86;
+            transform: translateX(0) rotate(25deg);
+            width: 14px;
+            border-left-width: 14px;
+            border-right-width: 14px;
         }
 
-        .palm-far {
+        /* Second Palm - Medium, center */
+        .palm-tree.palm-medium {
             bottom: 20px;
-            right: 15%;
-            width: 80px;
-            height: 120px;
-            opacity: 0.4;
-            transform: rotate(20deg);
+            left: 40%;
+            width: 100px;
+            height: 150px;
+            opacity: 0.75;
             z-index: 0;
         }
 
-        .palm-far .palm-trunk {
-            height: 45px;
+        .palm-medium .palm-trunk {
+            width: 5px;
+            height: 55px;
+            background: #5b2a86;
             transform: translateX(-50%) rotate(-5deg);
-            background: #3a1d5c;
         }
 
-        .palm-far .palm-leaves {
-            border-bottom-color: #3a1d5c;
+        .palm-medium .palm-frond {
+            border-bottom-color: #5b2a86;
+        }
+        .palm-medium .palm-frond:nth-child(1) {
+            top: -35px;
+            left: 50%;
+            transform: translateX(-50%) translateY(0) rotate(-15deg);
+        }
+        .palm-medium .palm-frond:nth-child(2) {
+            top: -35px;
+            left: 50%;
+            transform: translateX(-50%) translateY(0) rotate(15deg);
+        }
+        .palm-medium .palm-frond:nth-child(3) {
+            top: -30px;
+            left: 52%;
+            transform: translateX(-50%) rotate(0deg);
         }
 
-        .container {
-            position: relative;
-            z-index: 10;
+        /* Third Palm - Small, right with lighter color */
+        .palm-tree.palm-small {
+            bottom: 40px;
+            left: 75%;
+            width: 80px;
+            height: 120px;
+            opacity: 0.6;
+            z-index: 0;
+            transform: rotate(10deg);
+        }
+
+        .palm-small .palm-trunk {
+            width: 4px;
+            height: 45px;
+            background: #2a0a42;
+            transform: translateX(-50%) rotate(3deg);
+        }
+
+        .palm-small .palm-frond {
+            border-bottom-color: #2a0a42;
+        }
+        .palm-small .palm-frond:nth-child(1) {
+            top: -30px;
+            left: 45%;
+            transform: translateX(0) rotate(-20deg);
+        }
+        .palm-small .palm-frond:nth-child(2) {
+            top: -30px;
+            left: 55%;
+            transform: translateX(0) rotate(20deg);
+        }
+
+        /* Background palms - very faint, atmospheric */
+        .palm-faint {
+            bottom: -60px;
+            left: 10%;
+            width: 180px;
+            height: 250px;
+            opacity: 0.25;
+            z-index: -1;
+            transform: rotate(-10deg);
+        }
+
+        .palm-faint .palm-trunk {
+            background: #2a0a42;
+            height: 90px;
+            width: 5px;
+        }
+        .palm-faint .palm-frond {
+            border-bottom-color: #2a0a42;
         }
     </style>
 </head>
 <body>
     <div class="palms-container">
+        <!-- Palm Tree 1 - Large, left */
         <div class="palm-tree palm-large">
             <div class="palm-trunk"></div>
-            <div class="palm-leaves"></div>
+            <div class="palm-frond"></div>
+            <div class="palm-frond"></div>
+            <div class="palm-frond"></div>
+            <div class="palm-frond"></div>
         </div>
-        <div class="palm-tree palm-middle">
+
+        <!-- Palm Tree 2 - Medium, center -->
+        <div class="palm-tree palm-medium">
             <div class="palm-trunk"></div>
-            <div class="palm-leaves"></div>
+            <div class="palm-frond"></div>
+            <div class="palm-frond"></div>
+            <div class="palm-frond"></div>
         </div>
-        <div class="palm-tree palm-far">
+
+        <!-- Palm Tree 3 - Small, right -->
+        <div class="palm-tree palm-small">
             <div class="palm-trunk"></div>
-            <div class="palm-leaves"></div>
+            <div class="palm-frond"></div>
+            <div class="palm-frond"></div>
+        </div>
+
+        <!-- Background palm - atmospheric -->
+        <div class="palm-tree palm-faint">
+            <div class="palm-trunk"></div>
+            <div class="palm-frond"></div>
+            <div class="palm-frond"></div>
+            <div class="palm-frond"></div>
+            <div class="palm-frond"></div>
         </div>
     </div>
+
     <div class="container">
         <h1>Rent Calculator</h1>
         <p class="subtitle">Instant monthly rent estimation</p>
