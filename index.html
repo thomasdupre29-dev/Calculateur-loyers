@@ -276,116 +276,154 @@
             drawScene();
         }
 
+        // GTA VI Official Sunset Sky Gradient
         function drawSunsetGradient() {
             const gradient = ctx.createLinearGradient(0, 0, 0, canvas.height);
-            gradient.addColorStop(0, '#ff5ca8');
-            gradient.addColorStop(0.35, '#8b2fc9');
-            gradient.addColorStop(0.6, '#ff9e6d');
-            gradient.addColorStop(1, '#ffd28c');
+            gradient.addColorStop(0, '#d846ef');    // Top: Magenta Pink
+            gradient.addColorStop(0.35, '#b85ee6'); // Upper middle: Violet
+            gradient.addColorStop(0.65, '#ff8c68'); // Lower middle: Warm Peach/Orange
+            gradient.addColorStop(1, '#ffe0b2');    // Horizon: Soft Golden Pale
             ctx.fillStyle = gradient;
             ctx.fillRect(0, 0, canvas.width, canvas.height);
         }
 
-        function drawPalmTree(x, heightPercent, scale, transparency) {
-            const height = canvas.height * heightPercent;
-            const trunkWidthTop = 4 * scale;
-            const trunkWidthBase = 14 * scale;
+        /**
+         * Draw a GTA VI realistic palm tree
+         * @param {number} x - Base X position
+         * @param {number} heightRatio - Height relative to canvas height
+         * @param {number} curveDirection - Direction of trunk curve (-1 left, 1 right)
+         * @param {string} color - Palm silhouette color
+         * @param {number} alpha - Opacity
+         */
+        function drawGta6Palm(x, heightRatio, curveDirection = 1, color = '#280c35', alpha = 1) {
+            ctx.save();
+            ctx.globalAlpha = alpha;
 
-            // Trunk - bezier curve
+            const h = canvas.height * heightRatio;
+            const topX = x + (curveDirection * h * 0.25);
+            const topY = canvas.height - h;
+
+            const baseWidth = Math.max(12, h * 0.025);
+            const topWidth = Math.max(4, h * 0.008);
+
+            // 1. Trunk (Bézier curve with natural taper)
+            ctx.fillStyle = color;
             ctx.beginPath();
-            ctx.moveTo(x, canvas.height);
-            ctx.bezierCurveTo(
-                x - trunkWidthBase/2, canvas.height - height * 0.7,
-                x - trunkWidthTop/2, canvas.height - height * 0.85,
-                x, canvas.height - height
+
+            // Left edge of trunk
+            ctx.moveTo(x - baseWidth / 2, canvas.height);
+            ctx.quadraticCurveTo(
+                x + (curveDirection * h * 0.12) - topWidth / 2,
+                canvas.height - h * 0.5,
+                topX - topWidth / 2,
+                topY
             );
-            ctx.lineTo(x + trunkWidthTop/2, canvas.height - height * 0.85);
-            ctx.lineTo(x + trunkWidthBase/2, canvas.height - height * 0.7);
+            // Top edge
+            ctx.lineTo(topX + topWidth / 2, topY);
+            // Right edge of trunk
+            ctx.quadraticCurveTo(
+                x + (curveDirection * h * 0.12) + topWidth / 2,
+                canvas.height - h * 0.5,
+                x + baseWidth / 2,
+                canvas.height
+            );
             ctx.closePath();
-            ctx.fillStyle = '#1b1026';
-            ctx.globalAlpha = transparency;
             ctx.fill();
 
-            // Palms (10-12 per tree)
-            const palmCount = Math.floor(10 + Math.random() * 3);
-            const centerY = canvas.height - height;
-            const spreadRadius = height * 0.35;
-
-            for (let i = 0; i < palmCount; i++) {
-                // Angle distribution between -160° and 180°
-                const angle = -160 + (i * 320 / (palmCount - 1));
-                const radian = angle * Math.PI / 180;
-
-                // Starting point from trunk top
-                const startX = x + Math.cos(radian) * trunkWidthTop;
-                const startY = centerY;
-
-                // Control points for curved palm
-                const cp1x = startX + Math.cos(radian) * spreadRadius * 0.3;
-                const cp1y = startY - spreadRadius * 0.15;
-                const cp2x = startX + Math.cos(radian - radian * 0.2) * spreadRadius * 0.6;
-                const cp2y = startY - spreadRadius * 0.4;
-                const endX = startX + Math.cos(radian - radian * 0.1) * spreadRadius * 0.9;
-                const endY = startY + spreadRadius * 0.3;
-
-                // Leaf feathering
-                const featherCount = Math.floor(35 + Math.random() * 10);
-                const featherLength = 20 * scale;
-
+            // Trunk texture rings
+            ctx.strokeStyle = '#170522';
+            ctx.lineWidth = 1.2;
+            const ringCount = Math.floor(h / 18);
+            for (let i = 1; i < ringCount; i++) {
+                const t = i / ringCount;
+                const rx = x + (topX - x) * t * t + (curveDirection * Math.sin(t * Math.PI) * 15);
+                const ry = canvas.height - h * t;
+                const rw = baseWidth * (1 - t * 0.6);
                 ctx.beginPath();
-                ctx.moveTo(startX, startY);
-                ctx.bezierCurveTo(cp1x, cp1y, cp2x, cp2y, endX, endY);
-
-                // Add feathered edges
-                for (let f = 1; f < featherCount; f++) {
-                    const t = f / featherCount;
-                    const offset = 1.5 + 1 * Math.sin(t * Math.PI) * scale;
-
-                    const edgeX = startX + (endX - startX) * t + Math.sin(radian) * offset;
-                    const edgeY = startY + (endY - startY) * t;
-
-                    if (f === 1) ctx.lineTo(edgeX, edgeY);
-                    else ctx.lineTo(edgeX, edgeY);
-                }
-
-                ctx.closePath();
-                ctx.fillStyle = '#1b1026';
-                ctx.globalAlpha = transparency;
-                ctx.fill();
-
-                // Fine needles along the spine
-                ctx.beginPath();
-                ctx.strokeStyle = '#1b1026';
-                ctx.globalAlpha = transparency;
-                ctx.lineWidth = 1.5 + 1 * Math.sin(t * Math.PI) * scale;
-
-                for (let f = 0; f < 5; f++) {
-                    const needleT = (f + 0.5) / 5;
-                    const needleX = startX + (endX - startX) * needleT;
-                    const needleY = startY + (endY - startY) * needleT;
-                    const needleLen = 2 + 3 * (1 - needleT) * scale;
-
-                    ctx.moveTo(needleX, needleY);
-                    ctx.lineTo(needleX - Math.sin(radian) * needleLen * 0.5,
-                               needleY + Math.cos(radian) * needleLen * 0.5);
-                }
+                ctx.arc(rx, ry, rw / 2, 0, Math.PI);
                 ctx.stroke();
             }
+
+            // 2. Crown Fronds (14 to 18 fronds spread around crown)
+            const frondCount = 16;
+            const frondLength = h * 0.38;
+
+            for (let i = 0; i < frondCount; i++) {
+                const angleProgress = i / (frondCount - 1); // 0 to 1
+                // Angles from -160 deg (left-down) to +20 deg (right-down)
+                const baseAngle = (-160 + angleProgress * 340) * (Math.PI / 180);
+
+                const length = frondLength * (0.75 + Math.sin(i * 1.5) * 0.25);
+
+                // End tip of frond
+                const endX = topX + Math.cos(baseAngle) * length;
+                const droop = Math.sin(angleProgress * Math.PI) * length * 0.3 + length * 0.2;
+                const endY = topY + Math.sin(baseAngle) * length + droop;
+
+                // Control point for smooth arch
+                const cpX = topX + Math.cos(baseAngle) * length * 0.5;
+                const cpY = topY + Math.sin(baseAngle) * length * 0.5 - (length * 0.25);
+
+                // Draw central frond stem
+                ctx.beginPath();
+                ctx.strokeStyle = color;
+                ctx.lineWidth = 2.5;
+                ctx.moveTo(topX, topY);
+                ctx.quadraticCurveTo(cpX, cpY, endX, endY);
+                ctx.stroke();
+
+                // Draw leaflets / pinnae (peigne de feuilles)
+                const leafletCount = 38;
+                ctx.strokeStyle = color;
+                ctx.lineWidth = 1.5;
+
+                for (let j = 4; j < leafletCount; j++) {
+                    const lt = j / leafletCount; // Progress along frond stem (0 to 1)
+
+                    // Point on quadratic curve
+                    const currX = (1 - lt) * (1 - lt) * topX + 2 * (1 - lt) * lt * cpX + lt * lt * endX;
+                    const currY = (1 - lt) * (1 - lt) * topY + 2 * (1 - lt) * lt * cpY + lt * lt * endY;
+
+                    // Leaflet length peaks in middle of frond
+                    const maxLeafLen = (h * 0.08) * Math.sin(lt * Math.PI);
+                    const leafHang = maxLeafLen * 0.85;
+
+                    // Left and right side leaflets hanging downwards
+                    ctx.beginPath();
+                    ctx.moveTo(currX, currY);
+                    ctx.lineTo(currX - Math.cos(baseAngle) * maxLeafLen * 0.4, currY + leafHang);
+                    ctx.stroke();
+
+                    ctx.beginPath();
+                    ctx.moveTo(currX, currY);
+                    ctx.lineTo(currX + Math.cos(baseAngle) * maxLeafLen * 0.4, currY + leafHang);
+                    ctx.stroke();
+                }
+            }
+
+            ctx.restore();
         }
 
         function drawScene() {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // 1. Sky
             drawSunsetGradient();
 
-            // Draw 3 palms
-            // Large palm on right (75% height)
-            drawPalmTree(canvas.width * 0.75, 0.75, 1, 1);
+            // 2. GTA VI Palm composition matching the official artwork:
 
-            // Medium palm on left (55% height)
-            drawPalmTree(canvas.width * 0.25, 0.55, 0.85, 1);
+            // Background mid-palms (smaller, warmer purple, left)
+            drawGta6Palm(canvas.width * 0.08, 0.42, 0.5, '#3d164f', 0.65);
+            drawGta6Palm(canvas.width * 0.22, 0.48, -0.3, '#3d164f', 0.7);
 
-            // Small translucent background palm (35% height)
-            drawPalmTree(canvas.width * 0.5, 0.35, 0.6, 0.3);
+            // Background palm right
+            drawGta6Palm(canvas.width * 0.88, 0.45, -0.4, '#3d164f', 0.6);
+
+            // Main Foreground Palm Left (Tall, leaning right towards center)
+            drawGta6Palm(canvas.width * 0.14, 0.72, 0.8, '#250a32', 1.0);
+
+            // Main Foreground Palm Right (Very tall, leaning left)
+            drawGta6Palm(canvas.width * 0.78, 0.82, -0.7, '#250a32', 1.0);
         }
 
         resizeCanvas();
