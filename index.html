@@ -7,11 +7,7 @@
     <meta name="msvalidate.01" content="613AA9B0BBD5EBF242806D0B8EB79D76" />
     <meta name="google-adsense-account" content="ca-pub-7835315541660681">
     <meta name="google-site-verification" content="googlecbc6eced97002e36">
-<<<<<<< HEAD
     <title>Calculateur de Loyer</title>
-=======
-    <title>Calculateur et comparateur de loyers au m² par ville en France (Données officielles)</title>
->>>>>>> 7597f22c031217cf5e9f5e92b930a727efc072b7
     <style>
         * {
             box-sizing: border-box;
@@ -73,7 +69,7 @@
             font-size: 14px;
         }
 
-        select, input[type="range"], input[type="text"], select#quartier-select {
+        select, input[type="range"], input[type="text"], input, select#quartier-select {
             width: 100%;
             padding: 12px 15px;
             border: 2px solid #e0e6ed;
@@ -90,6 +86,9 @@
 
         .autocomplete-suggestions {
             position: absolute;
+            left: 0;
+            right: 0;
+            width: 100%;
             background: white;
             border: 1px solid #e0e6ed;
             border-radius: 8px;
@@ -428,6 +427,7 @@
             .then(data => {
                 communesData = data;
                 afficherVilles();
+                genererPalmares();
             })
             .catch(error => {
                 console.error('Error loading communes:', error);
@@ -435,6 +435,7 @@
             });
 
         // ============= 2. VILLES (> 10 000 habitants) =============
+        // Note : nbobs sert de proxy population car les données officielles d'INSEE n'ont pas été disponibles
         function afficherVilles() {
             villeInput.value = '';
             suggestions.innerHTML = '';
@@ -444,7 +445,8 @@
             const filtered = communesData.filter(c => c.nbobs > 10000);
 
             // Trier par prix moyen décroissant pour montrer les grandes villes en premier
-            filtered.sort((a, b) => b.prix - a.prix);
+            // Utiliser spread (...) pour ne pas muter le tableau d'origine
+            [...filtered].sort((a, b) => b.prix - a.prix);
 
             suggestions.innerHTML = '';
             filtered.forEach(city => {
@@ -554,11 +556,12 @@
         function genererPalmares() {
             if (!communesData || communesData.length === 0) return;
 
-            // Filtrer > 7 500 habitants (proxy : nbobs > 7500)
+            // Filtrer > 7 500 habitants (nbobs = proxy population, données MEF/DHUP)
             const citiesGt7500 = communesData.filter(c => c.nbobs > 7500);
 
-            const top10Chere = citiesGt7500.sort((a, b) => b.prix - a.prix).slice(0, 10);
-            const top10Mere = citiesGt7500.sort((a, b) => a.prix - b.prix).slice(0, 10);
+            // Utiliser spread (...) pour ne pas muter le tableau d'origine
+            const top10Chere = [...citiesGt7500].sort((a, b) => b.prix - a.prix).slice(0, 10);
+            const top10Mere = [...citiesGt7500].sort((a, b) => a.prix - b.prix).slice(0, 10);
 
             palmaresTableBody.innerHTML = '';
 
