@@ -1,0 +1,448 @@
+{
+  "Paris": [
+    {
+      "nom": "Tous quartiers (Moyenne)",
+      "ratio": 1.0
+    },
+    {
+      "nom": "1er arr. - Louvre / Palais Royal",
+      "ratio": 1.25
+    },
+    {
+      "nom": "2e arr. - Bourse / Sentier",
+      "ratio": 1.18
+    },
+    {
+      "nom": "3e arr. - Marais / Temple",
+      "ratio": 1.22
+    },
+    {
+      "nom": "4e arr. - Notre-Dame / Saint-Merri",
+      "ratio": 1.24
+    },
+    {
+      "nom": "5e arr. - Quartier Latin / Sorbonne",
+      "ratio": 1.18
+    },
+    {
+      "nom": "6e arr. - Saint-Germain-des-Prés / Luxembourg",
+      "ratio": 1.3
+    },
+    {
+      "nom": "7e arr. - Tour Eiffel / Invalides",
+      "ratio": 1.28
+    },
+    {
+      "nom": "8e arr. - Champs-Élysées / Madeleine",
+      "ratio": 1.25
+    },
+    {
+      "nom": "9e arr. - Opéra / Pigalle",
+      "ratio": 1.12
+    },
+    {
+      "nom": "10e arr. - Canal Saint-Martin / Gare du Nord",
+      "ratio": 1.02
+    },
+    {
+      "nom": "11e arr. - Bastille / Oberkampf",
+      "ratio": 1.05
+    },
+    {
+      "nom": "12e arr. - Nation / Bercy",
+      "ratio": 0.95
+    },
+    {
+      "nom": "13e arr. - Tolbiac / Place d'Italie",
+      "ratio": 0.92
+    },
+    {
+      "nom": "14e arr. - Montparnasse / Alésia",
+      "ratio": 0.98
+    },
+    {
+      "nom": "15e arr. - Vaugirard / Grenelle",
+      "ratio": 1.02
+    },
+    {
+      "nom": "16e arr. - Auteuil / Passy / Trocadéro",
+      "ratio": 1.15
+    },
+    {
+      "nom": "17e arr. - Batignolles / Ternes",
+      "ratio": 1.05
+    },
+    {
+      "nom": "18e arr. - Montmartre / Goutte d'Or",
+      "ratio": 0.92
+    },
+    {
+      "nom": "19e arr. - La Villette / Chaumont",
+      "ratio": 0.88
+    },
+    {
+      "nom": "20e arr. - Belleville / Ménilmontant",
+      "ratio": 0.86
+    }
+  ],
+  "Marseille": [
+    {
+      "nom": "Tous quartiers (Moyenne)",
+      "ratio": 1.0
+    },
+    {
+      "nom": "1er arr. - Vieux-Port / Noailles",
+      "ratio": 1.08
+    },
+    {
+      "nom": "2e arr. - La Joliette / Panier",
+      "ratio": 1.1
+    },
+    {
+      "nom": "6e arr. - Castellane / Lodi",
+      "ratio": 1.12
+    },
+    {
+      "nom": "7e arr. - Endoume / Corniche / Roucas-Blanc",
+      "ratio": 1.25
+    },
+    {
+      "nom": "8e arr. - Prado / Périer / Bonneveine",
+      "ratio": 1.22
+    },
+    {
+      "nom": "9e arr. - Mazargues / Redon",
+      "ratio": 1.05
+    },
+    {
+      "nom": "3e arr. - Belle de Mai / Saint-Mauront",
+      "ratio": 0.82
+    },
+    {
+      "nom": "13e arr. - Château-Gombert / Saint-Jérôme",
+      "ratio": 0.88
+    },
+    {
+      "nom": "14e arr. - Sainte-Marthe / Le Canet",
+      "ratio": 0.8
+    },
+    {
+      "nom": "15e arr. - La Calade / Les Aygalades",
+      "ratio": 0.78
+    }
+  ],
+  "Lyon": [
+    {
+      "nom": "Tous quartiers (Moyenne)",
+      "ratio": 1.0
+    },
+    {
+      "nom": "1er arr. - Terreaux / Croix-Rousse bas",
+      "ratio": 1.12
+    },
+    {
+      "nom": "2e arr. - Presqu'île / Bellecour / Confluence",
+      "ratio": 1.2
+    },
+    {
+      "nom": "3e arr. - Part-Dieu / Préfecture / Montchat",
+      "ratio": 1.05
+    },
+    {
+      "nom": "4e arr. - Croix-Rousse plateau",
+      "ratio": 1.1
+    },
+    {
+      "nom": "5e arr. - Vieux-Lyon / Fourvière / Saint-Just",
+      "ratio": 1.02
+    },
+    {
+      "nom": "6e arr. - Foch / Masséna / Parc Tête d'Or",
+      "ratio": 1.25
+    },
+    {
+      "nom": "7e arr. - Saxe-Gambetta / Jean Macé / Gerland",
+      "ratio": 1.02
+    },
+    {
+      "nom": "8e arr. - Monplaisir / Sans Souci / Bachut",
+      "ratio": 0.95
+    },
+    {
+      "nom": "9e arr. - Vaise / Duchère",
+      "ratio": 0.88
+    }
+  ],
+  "Toulouse": [
+    {
+      "nom": "Tous quartiers (Moyenne)",
+      "ratio": 1.0
+    },
+    {
+      "nom": "Capitole / Carmes / Saint-Étienne",
+      "ratio": 1.22
+    },
+    {
+      "nom": "Saint-Cyprien / Patte d'Oie",
+      "ratio": 1.08
+    },
+    {
+      "nom": "Compans-Caffarelli / Chalets",
+      "ratio": 1.12
+    },
+    {
+      "nom": "Cote Pavée / Guilhemery",
+      "ratio": 1.05
+    },
+    {
+      "nom": "Rangueil / Saouzelong",
+      "ratio": 0.95
+    },
+    {
+      "nom": "Minimes / Barrière de Paris",
+      "ratio": 0.98
+    },
+    {
+      "nom": "Mirail / Reynerie / Bellefontaine",
+      "ratio": 0.75
+    }
+  ],
+  "Nice": [
+    {
+      "nom": "Tous quartiers (Moyenne)",
+      "ratio": 1.0
+    },
+    {
+      "nom": "Carré d'Or / Promenade des Anglais",
+      "ratio": 1.28
+    },
+    {
+      "nom": "Vieux-Nice / Port / Cimiez",
+      "ratio": 1.15
+    },
+    {
+      "nom": "Musiciens / Vernier",
+      "ratio": 1.05
+    },
+    {
+      "nom": "Riquier / Saint-Roch",
+      "ratio": 0.95
+    },
+    {
+      "nom": "Ariane / Pasteur",
+      "ratio": 0.8
+    }
+  ],
+  "Bordeaux": [
+    {
+      "nom": "Tous quartiers (Moyenne)",
+      "ratio": 1.0
+    },
+    {
+      "nom": "Hyper-Centre / Triangle d'Or / Quinconces",
+      "ratio": 1.25
+    },
+    {
+      "nom": "Chartrons / Grand Parc / Jardin Public",
+      "ratio": 1.15
+    },
+    {
+      "nom": "Saint-Pierre / Saint-Michel / Capucins",
+      "ratio": 1.08
+    },
+    {
+      "nom": "Nansouty / Saint-Genès",
+      "ratio": 1.02
+    },
+    {
+      "nom": "Bastia / La Bastide / Brazza",
+      "ratio": 0.96
+    },
+    {
+      "nom": "Bordeaux Maritime / Bassins à Flot",
+      "ratio": 1.02
+    },
+    {
+      "nom": "Caudéran",
+      "ratio": 1.05
+    }
+  ],
+  "Nantes": [
+    {
+      "nom": "Tous quartiers (Moyenne)",
+      "ratio": 1.0
+    },
+    {
+      "nom": "Centre-ville / Graslin / Bouffay",
+      "ratio": 1.18
+    },
+    {
+      "nom": "Île de Nantes / République",
+      "ratio": 1.06
+    },
+    {
+      "nom": "Hauts-Pavés / Saint-Félix",
+      "ratio": 1.08
+    },
+    {
+      "nom": "Procédure / Zola",
+      "ratio": 0.98
+    },
+    {
+      "nom": "Nantes Nord / Petit Port",
+      "ratio": 0.92
+    },
+    {
+      "nom": "Bellevue / Chantenay",
+      "ratio": 0.85
+    }
+  ],
+  "Montpellier": [
+    {
+      "nom": "Tous quartiers (Moyenne)",
+      "ratio": 1.0
+    },
+    {
+      "nom": "Écusson / Comédie",
+      "ratio": 1.18
+    },
+    {
+      "nom": "Port Marianne / Antigone",
+      "ratio": 1.15
+    },
+    {
+      "nom": "Beaux-Arts / Boutonnet",
+      "ratio": 1.1
+    },
+    {
+      "nom": "Hôpitaux-Facultés",
+      "ratio": 0.98
+    },
+    {
+      "nom": "Mosson / La Paillade",
+      "ratio": 0.78
+    }
+  ],
+  "Strasbourg": [
+    {
+      "nom": "Tous quartiers (Moyenne)",
+      "ratio": 1.0
+    },
+    {
+      "nom": "Grande Île / Cathédrale",
+      "ratio": 1.2
+    },
+    {
+      "nom": "Neudorf / Meinau",
+      "ratio": 1.02
+    },
+    {
+      "nom": "Contades / Orangerie",
+      "ratio": 1.12
+    },
+    {
+      "nom": "Esplanade / Krutenau",
+      "ratio": 1.05
+    },
+    {
+      "nom": "Hautepierre / Cronenbourg",
+      "ratio": 0.82
+    }
+  ],
+  "Lille": [
+    {
+      "nom": "Tous quartiers (Moyenne)",
+      "ratio": 1.0
+    },
+    {
+      "nom": "Vieux-Lille / Grand Place",
+      "ratio": 1.22
+    },
+    {
+      "nom": "Centre / Vauban / Esquermes",
+      "ratio": 1.12
+    },
+    {
+      "nom": "Wazemmes / Moulins",
+      "ratio": 0.92
+    },
+    {
+      "nom": "Fives / Saint-Maurice Pellevoisin",
+      "ratio": 0.95
+    },
+    {
+      "nom": "Lille Sud",
+      "ratio": 0.82
+    }
+  ],
+  "Rennes": [
+    {
+      "nom": "Tous quartiers (Moyenne)",
+      "ratio": 1.0
+    },
+    {
+      "nom": "Centre-ville / Sainte-Anne",
+      "ratio": 1.18
+    },
+    {
+      "nom": "Thabor / Saint-Hélier",
+      "ratio": 1.12
+    },
+    {
+      "nom": "Gares / Saint-Martin",
+      "ratio": 1.05
+    },
+    {
+      "nom": "Villejean / Beaulieu",
+      "ratio": 0.92
+    },
+    {
+      "nom": "Le Blosne",
+      "ratio": 0.8
+    }
+  ],
+  "Toulon": [
+    {
+      "nom": "Tous quartiers (Moyenne)",
+      "ratio": 1.0
+    },
+    {
+      "nom": "Mourillon / Cap Brun",
+      "ratio": 1.22
+    },
+    {
+      "nom": "Haute-Ville / Gare",
+      "ratio": 1.02
+    },
+    {
+      "nom": "Pont du Las / Saint-Jean",
+      "ratio": 0.9
+    },
+    {
+      "nom": "Centre Ancien / Port",
+      "ratio": 0.95
+    }
+  ],
+  "Brest": [
+    {
+      "nom": "Tous quartiers (Moyenne)",
+      "ratio": 1.0
+    },
+    {
+      "nom": "Centre-ville / Siam / Saint-Louis",
+      "ratio": 1.12
+    },
+    {
+      "nom": "Saint-Marc / Moulin Blanc",
+      "ratio": 1.05
+    },
+    {
+      "nom": "Lambézellec / Bellevue",
+      "ratio": 0.9
+    },
+    {
+      "nom": "Recouvrance / Quatre Moulins",
+      "ratio": 0.95
+    }
+  ]
+}
