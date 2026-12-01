@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="google-adsense-account" content="ca-pub-1902078642124995" data-ad-client="ca-pub-1902078642124995">
     <meta name="google-site-verification" content="googlecbc6eced97002e36">
-    <title>Rent Calculator</title>
+    <title>Calculateur de Loyer</title>
     <style>
         * {
             box-sizing: border-box;
@@ -67,7 +67,7 @@
             font-size: 14px;
         }
 
-        select, input[type="range"], input[type="text"] {
+        select, input[type="range"], input[type="text"], select#quartier-select {
             width: 100%;
             padding: 12px 15px;
             border: 2px solid #e0e6ed;
@@ -76,7 +76,7 @@
             transition: border-color 0.3s, box-shadow 0.3s;
         }
 
-        input[type="text"]:focus, select:focus, input:focus {
+        input[type="text"]:focus, select:focus, input:focus, select#quartier-select:focus {
             outline: none;
             border-color: #3498db;
             box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
@@ -206,6 +206,92 @@
             margin-top: 5px;
         }
 
+        /* Quartier selector */
+        .quartier-section {
+            margin-top: 20px;
+        }
+
+        .quartier-title {
+            font-weight: 600;
+            margin-bottom: 10px;
+            opacity: 0.9;
+        }
+
+        /* Palmarès des loyers */
+        .palmares-section {
+            margin-top: 30px;
+            padding-top: 25px;
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .palmares-section h3 {
+            font-size: 16px;
+            color: #2c3e50;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .palmares-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        .palmares-table th,
+        .palmares-table td {
+            text-align: left;
+            padding: 8px 6px;
+            border-bottom: 1px solid #e0e6ed;
+        }
+
+        .palmares-table th {
+            color: #7f8c8d;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 11px;
+        }
+
+        .palmares-table td:first-child {
+            font-weight: 700;
+            color: #e74c3c;
+            width: 25px;
+        }
+
+        .prix-bold {
+            font-weight: 700;
+            color: #2c3e50;
+        }
+
+        .estime {
+            color: #27ae60;
+            font-weight: 600;
+        }
+
+        .palmares-table tr:hover {
+            background: #e8f4fd;
+        }
+
+        .palmares-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .source {
+            font-size: 11px;
+            color: #7f8c8d;
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        .palmares-row:hover {
+            cursor: pointer;
+            background: #e8f4fd;
+        }
+
         @media (max-width: 480px) {
             .container {
                 padding: 25px;
@@ -217,6 +303,19 @@
 
             .result-amount {
                 font-size: 42px;
+            }
+
+            .palmares-section {
+                padding: 15px;
+            }
+
+            .palmares-table {
+                font-size: 12px;
+            }
+
+            .palmares-table th,
+            .palmares-table td {
+                padding: 6px 4px;
             }
         }
 
@@ -231,12 +330,12 @@
     <canvas id="palm-canvas"></canvas>
 
     <div class="container">
-        <h1>Rent Calculator</h1>
-        <p class="subtitle">Instant monthly rent estimation</p>
+        <h1>Calculateur de Loyer</h1>
+        <p class="subtitle">Estimation de loyer mensuel instantanée</p>
 
         <div class="form-group" style="position: relative;">
-            <label for="ville-input">City</label>
-            <input type="text" id="ville-input" placeholder="Type a city name...">
+            <label for="ville-input">Ville</label>
+            <input type="text" id="ville-input" placeholder="Tapez le nom d'une ville...">
             <div id="suggestions" class="autocomplete-suggestions"></div>
         </div>
 
@@ -248,25 +347,264 @@
             </div>
         </div>
 
+        <div class="quartier-section">
+            <label for="quartier-select" id="quartier-label" style="display: none;">Quartier</label>
+            <select id="quartier-select" style="display: none;">
+                <option value="">Tous quartiers (Moyenne)</option>
+            </select>
+        </div>
+
         <div class="result-card">
-            <div class="result-title">Estimated monthly rent</div>
+            <div class="result-title">Loyer mensuel estimé</div>
             <div class="result-amount" id="rent-result">1 410 €</div>
             <div class="result-details">
-                Based on an average price of <span id="price-value">12.50 €</span>/m²
+                Basé sur un prix moyen de <span id="price-value">12,50 €</span>/m²
             </div>
-            <div class="price-per-m2" id="price-per-m2">12.50 €/m²</div>
+            <div class="price-per-m2" id="price-per-m2">12,50 €/m²</div>
             <div class="sources-section">
-                <div class="sources-title">Data Sources</div>
+                <div class="sources-title">Sources de données</div>
                 <ul class="sources-list">
-                    <li>📊 <strong>Formula</strong>: Rent = Price/m² × Surface</li>
-                    <li>🏙️ <strong>Price/m²</strong>: Statistical model MEF/DHUP — Predictions by commune (<a href="https://www.economie.gouv.fr" class="sources-link">Ministry of Economy</a>)</li>
-                    <li>📅 <strong>Scope</strong>: Primary residences, data 2024</li>
+                    <li>📊 <strong>Formule</strong> : Loyer = Prix/m² × Surface</li>
+                    <li>🏙️ <strong>Prix/m²</strong> : Modèle statistique MEF/DHUP — Prédictions par commune (<a href="https://www.economie.gouv.fr" class="sources-link">Ministère de l'Économie</a>)</li>
+                    <li>📅 <strong>Portée</strong> : Résidences principales, données 2024</li>
                 </ul>
             </div>
+        </div>
+
+        <!-- Palmarès des loyers -->
+        <div class="palmares-section">
+            <h3>🏆 Palmarès des loyers en France (Top 10)</h3>
+
+            <div style="overflow-x: auto;">
+                <table class="palmares-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Ville (Département)</th>
+                            <th>Prix/m²</th>
+                            <th>Estimation 50m²</th>
+                            <th>#</th>
+                            <th>Ville (Département)</th>
+                            <th>Prix/m²</th>
+                            <th>Estimation 50m²</th>
+                        </tr>
+                    </thead>
+                    <tbody id="palmais-table-body">
+                        <!-- Rempli par JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+
+            <p class="source">Villes de plus de 7 500 habitants — Données : Carte des loyers (data.gouv.fr)</p>
         </div>
     </div>
 
     <script>
+        // ============= 1. DONNÉES COMMUNES =============
+        let communesData = [];
+        let selectedCity = null;
+        let selectedQuartier = null;
+        const pricePerM2Default = 12.50;
+
+        const villeInput = document.getElementById('ville-input');
+        const suggestions = document.getElementById('suggestions');
+        const surfaceSlider = document.getElementById('surface');
+        const surfaceValue = document.getElementById('surface-value');
+        const rentResult = document.getElementById('rent-result');
+        const priceValue = document.getElementById('price-value');
+        const pricePerM2El = document.getElementById('price-per-m2');
+        const quartierSelect = document.getElementById('quartier-select');
+        const quartierLabel = document.getElementById('quartier-label');
+
+        // Charger les données des communes (prix au m² + nbobs comme proxy population)
+        fetch('communes_prix.json')
+            .then(response => response.json())
+            .then(data => {
+                communesData = data;
+                afficherVilles();
+            })
+            .catch(error => {
+                console.error('Error loading communes:', error);
+                communesData = [];
+            });
+
+        // ============= 2. VILLES (> 10 000 habitants) =============
+        function afficherVilles() {
+            villeInput.value = '';
+            suggestions.innerHTML = '';
+            villeInput.disabled = false;
+
+            // Filtrer les villes avec > 10 000 habitants (nbobs comme proxy)
+            const filtered = communesData.filter(c => c.nbobs > 10000);
+
+            // Trier par prix moyen décroissant pour montrer les grandes villes en premier
+            filtered.sort((a, b) => b.prix - a.prix);
+
+            suggestions.innerHTML = '';
+            filtered.forEach(city => {
+                const div = document.createElement('div');
+                div.className = 'suggestion-item';
+                div.innerHTML = '<span>' + city.nom + '</span> <span class="suggestion-price">' + city.prix.toFixed(2) + ' €/m²</span>';
+                div.addEventListener('mousedown', function(e) {
+                    e.preventDefault();
+                    villeInput.value = city.nom;
+                    selectedCity = city;
+                    chargerQuartiersPourVille(city.nom);
+                    calculateRent();
+                    suggestions.style.display = 'none';
+                });
+                suggestions.appendChild(div);
+            });
+        }
+
+        // Gestion autocomplete
+        villeInput.addEventListener('input', function() {
+            const search = this.value.trim().toLowerCase();
+            if (!search) {
+                suggestions.style.display = 'none';
+                return;
+            }
+
+            const items = suggestions.querySelectorAll('.suggestion-item');
+            items.forEach(item => {
+                const text = item.textContent.toLowerCase();
+                item.style.display = text.includes(search) ? 'block' : 'none';
+            });
+            suggestions.style.display = 'block';
+        });
+
+        // ============= 3. QUARTIERS =============
+        let quartiersData = {};
+        fetch('quartiers.json')
+            .then(response => response.json())
+            .then(data => {
+                quartiersData = data;
+            })
+            .catch(error => {
+                console.error('Error loading quartiers:', error);
+                quartiersData = {};
+            });
+
+        function chargerQuartiersPourVille(villeNom) {
+            // Rechercher dans quartiers.json par nom de ville
+            const quartiersVille = quartiersData[villeNom];
+
+            if (quartiersVille && quartiersVille.length > 0) {
+                quartierSelect.style.display = 'block';
+                quartierLabel.style.display = 'block';
+                quartierSelect.innerHTML = '<option value="">Tous quartiers (Moyenne)</option>';
+                quartiersVille.forEach(q => {
+                    const option = document.createElement('option');
+                    option.value = q.nom;
+                    option.textContent = q.nom;
+                    quartierSelect.appendChild(option);
+                });
+                quartierSelect.disabled = false;
+                selectedQuartier = null;
+            } else {
+                quartierSelect.style.display = 'none';
+                quartierLabel.style.display = 'none';
+                quartierSelect.disabled = true;
+                selectedQuartier = null;
+            }
+        }
+
+        quartierSelect.addEventListener('change', function() {
+            const nomQuartier = this.value;
+            if (!nomQuartier || nomQuartier === 'Tous quartiers (Moyenne)') {
+                selectedQuartier = null;
+            } else {
+                const q = quartiersData[selectedCity.nom]?.find(x => x.nom === nomQuartier);
+                selectedQuartier = q || null;
+            }
+            calculateRent();
+        });
+
+        // ============= 4. CALCUL DU LOYER =============
+        function calculateRent() {
+            const surface = parseInt(surfaceSlider.value);
+            const basePrice = selectedCity ? selectedCity.prix : pricePerM2Default;
+
+            const quartierCoefficient = selectedQuartier ? selectedQuartier.ratio : 1.0;
+            const adjustedPrice = basePrice * quartierCoefficient;
+
+            const rent = adjustedPrice * surface;
+
+            const formattedRent = rent.toLocaleString('fr-FR', {
+                style: 'currency',
+                currency: 'EUR',
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 0
+            });
+
+            rentResult.textContent = formattedRent;
+            priceValue.textContent = adjustedPrice.toFixed(2) + ' €';
+            pricePerM2El.textContent = adjustedPrice.toFixed(2) + ' €/m²';
+        }
+
+        // ============= 5. PALMARÈS DES LOYERS (Top 10) =============
+        const palmaresTableBody = document.getElementById('palmais-table-body');
+
+        function genererPalmares() {
+            if (!communesData || communesData.length === 0) return;
+
+            // Filtrer > 7 500 habitants (proxy : nbobs > 7500)
+            const citiesGt7500 = communesData.filter(c => c.nbobs > 7500);
+
+            const top10Chere = citiesGt7500.sort((a, b) => b.prix - a.prix).slice(0, 10);
+            const top10Mere = citiesGt7500.sort((a, b) => a.prix - b.prix).slice(0, 10);
+
+            palmaresTableBody.innerHTML = '';
+
+            for (let i = 0; i < 10; i++) {
+                const chere = top10Chere[i];
+                const mere = top10Mere[i];
+
+                const depC = chere.insee ? chere.insee.substring(0, 2) : '--';
+                const depM = mere.insee ? mere.insee.substring(0, 2) : '--';
+                const estC = (chere.prix * 50).toLocaleString('fr-FR', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+                const estM = (mere.prix * 50).toLocaleString('fr-FR', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td><strong>${i + 1}</strong></td>
+                    <td class="palmares-row" onclick="selectionnerVille('${chere.nom}', ${chere.prix})">${chere.nom} (${depC})</td>
+                    <td class="prix-bold">${chere.prix.toFixed(2)}</td>
+                    <td class="estime">${estC} €</td>
+                    <td><strong>${i + 1}</strong></td>
+                    <td class="palmares-row" onclick="selectionnerVille('${mere.nom}', ${mere.prix})">${mere.nom} (${depM})</td>
+                    <td class="prix-bold">${mere.prix.toFixed(2)}</td>
+                    <td class="estime">${estM} €</td>
+                `;
+                palmaresTableBody.appendChild(row);
+            }
+        }
+
+        window.selectionnerVille = function(nomVille, prixVille) {
+            const ville = communesData.find(c => c.nom === nomVille);
+            if (ville) {
+                villeInput.value = ville.nom;
+                selectedCity = ville;
+                chargerQuartiersPourVille(ville.nom);
+                calculateRent();
+                // Scroll vers le résultat
+                document.querySelector('.result-card').scrollIntoView({ behavior: 'smooth' });
+            }
+        };
+
+        // ============= 6. ÉVÉNEMENTS =============
+        surfaceSlider.addEventListener('input', function() {
+            surfaceValue.textContent = this.value;
+            calculateRent();
+        });
+
+        document.addEventListener('click', function(e) {
+            if (!villeInput.contains(e.target) && !suggestions.contains(e.target)) {
+                suggestions.style.display = 'none';
+            }
+        });
+
+        // ============= 7. CANVAS GTA 6 PALMIERS =============
         const canvas = document.getElementById('palm-canvas');
         const ctx = canvas.getContext('2d');
 
@@ -276,7 +614,6 @@
             drawScene();
         }
 
-        // GTA VI Official Sunset Sky Gradient
         function drawSunsetGradient() {
             const gradient = ctx.createLinearGradient(0, 0, 0, canvas.height);
             gradient.addColorStop(0, '#d846ef');    // Top: Magenta Pink
@@ -287,44 +624,35 @@
             ctx.fillRect(0, 0, canvas.width, canvas.height);
         }
 
-        /**
-         * Draw a GTA VI realistic palm tree
-         * @param {number} x - Base X position
-         * @param {number} heightRatio - Height relative to canvas height
-         * @param {number} curveDirection - Direction of trunk curve (-1 left, 1 right)
-         * @param {string} color - Palm silhouette color
-         * @param {number} alpha - Opacity
-         */
-        function drawGta6Palm(x, heightRatio, curveDirection = 1, color = '#280c35', alpha = 1) {
+        function drawPalmTree(x, heightPercent, curveDirection = 1, color = '#280c35', alpha = 1) {
             ctx.save();
             ctx.globalAlpha = alpha;
 
-            const h = canvas.height * heightRatio;
-            const topX = x + (curveDirection * h * 0.25);
-            const topY = canvas.height - h;
-
-            const baseWidth = Math.max(12, h * 0.025);
-            const topWidth = Math.max(4, h * 0.008);
+            const height = canvas.height * heightPercent;
+            const trunkWidthTop = 4 * (height / canvas.height);
+            const trunkWidthBase = 14 * (height / canvas.height);
+            const topX = x + (curveDirection * height * 0.25);
+            const topY = canvas.height - height;
 
             // 1. Trunk (Bézier curve with natural taper)
             ctx.fillStyle = color;
             ctx.beginPath();
 
             // Left edge of trunk
-            ctx.moveTo(x - baseWidth / 2, canvas.height);
-            ctx.quadraticCurveTo(
-                x + (curveDirection * h * 0.12) - topWidth / 2,
-                canvas.height - h * 0.5,
-                topX - topWidth / 2,
+            ctx.moveTo(x - trunkWidthBase / 2, canvas.height);
+            ctx.bezierCurveTo(
+                x + (curveDirection * height * 0.12) - trunkWidthTop / 2,
+                canvas.height - height * 0.5,
+                topX - trunkWidthTop / 2,
                 topY
             );
             // Top edge
-            ctx.lineTo(topX + topWidth / 2, topY);
+            ctx.lineTo(topX + trunkWidthTop / 2, topY);
             // Right edge of trunk
-            ctx.quadraticCurveTo(
-                x + (curveDirection * h * 0.12) + topWidth / 2,
-                canvas.height - h * 0.5,
-                x + baseWidth / 2,
+            ctx.bezierCurveTo(
+                x + (curveDirection * height * 0.12) + trunkWidthTop / 2,
+                canvas.height - height * 0.5,
+                x + trunkWidthBase / 2,
                 canvas.height
             );
             ctx.closePath();
@@ -333,72 +661,58 @@
             // Trunk texture rings
             ctx.strokeStyle = '#170522';
             ctx.lineWidth = 1.2;
-            const ringCount = Math.floor(h / 18);
+            const ringCount = Math.floor(height / 18);
             for (let i = 1; i < ringCount; i++) {
                 const t = i / ringCount;
                 const rx = x + (topX - x) * t * t + (curveDirection * Math.sin(t * Math.PI) * 15);
-                const ry = canvas.height - h * t;
-                const rw = baseWidth * (1 - t * 0.6);
+                const ry = canvas.height - height * t;
+                const rw = trunkWidthBase * (1 - t * 0.6);
                 ctx.beginPath();
                 ctx.arc(rx, ry, rw / 2, 0, Math.PI);
                 ctx.stroke();
             }
 
-            // 2. Crown Fronds (14 to 18 fronds spread around crown)
+            // 2. Crown Fronds
             const frondCount = 16;
-            const frondLength = h * 0.38;
+            const frondLength = height * 0.38;
 
             for (let i = 0; i < frondCount; i++) {
-                const angleProgress = i / (frondCount - 1); // 0 to 1
-                // Angles from -160 deg (left-down) to +20 deg (right-down)
+                const angleProgress = i / (frondCount - 1);
                 const baseAngle = (-160 + angleProgress * 340) * (Math.PI / 180);
-
                 const length = frondLength * (0.75 + Math.sin(i * 1.5) * 0.25);
 
-                // End tip of frond
                 const endX = topX + Math.cos(baseAngle) * length;
                 const droop = Math.sin(angleProgress * Math.PI) * length * 0.3 + length * 0.2;
                 const endY = topY + Math.sin(baseAngle) * length + droop;
 
-                // Control point for smooth arch
-                const cpX = topX + Math.cos(baseAngle) * length * 0.5;
-                const cpY = topY + Math.sin(baseAngle) * length * 0.5 - (length * 0.25);
+                const cp1x = topX + Math.cos(baseAngle) * length * 0.5;
+                const cp1y = topY + Math.sin(baseAngle) * length * 0.5 - (length * 0.25);
 
-                // Draw central frond stem
                 ctx.beginPath();
+                ctx.moveTo(topX, topY);
+                ctx.quadraticCurveTo(cp1x, cp1y, endX, endY);
                 ctx.strokeStyle = color;
                 ctx.lineWidth = 2.5;
-                ctx.moveTo(topX, topY);
-                ctx.quadraticCurveTo(cpX, cpY, endX, endY);
+                ctx.globalAlpha = alpha;
                 ctx.stroke();
 
-                // Draw leaflets / pinnae (peigne de feuilles)
-                const leafletCount = 38;
+                // Fine needles
+                ctx.beginPath();
                 ctx.strokeStyle = color;
                 ctx.lineWidth = 1.5;
+                ctx.globalAlpha = alpha;
 
-                for (let j = 4; j < leafletCount; j++) {
-                    const lt = j / leafletCount; // Progress along frond stem (0 to 1)
+                for (let f = 0; f < 5; f++) {
+                    const needleT = (f + 0.5) / 5;
+                    const needleX = topX + (endX - topX) * needleT;
+                    const needleY = topY + (endY - topY) * needleT;
+                    const needleLen = 2 + 3 * (1 - needleT) * (height / canvas.height);
 
-                    // Point on quadratic curve
-                    const currX = (1 - lt) * (1 - lt) * topX + 2 * (1 - lt) * lt * cpX + lt * lt * endX;
-                    const currY = (1 - lt) * (1 - lt) * topY + 2 * (1 - lt) * lt * cpY + lt * lt * endY;
-
-                    // Leaflet length peaks in middle of frond
-                    const maxLeafLen = (h * 0.08) * Math.sin(lt * Math.PI);
-                    const leafHang = maxLeafLen * 0.85;
-
-                    // Left and right side leaflets hanging downwards
-                    ctx.beginPath();
-                    ctx.moveTo(currX, currY);
-                    ctx.lineTo(currX - Math.cos(baseAngle) * maxLeafLen * 0.4, currY + leafHang);
-                    ctx.stroke();
-
-                    ctx.beginPath();
-                    ctx.moveTo(currX, currY);
-                    ctx.lineTo(currX + Math.cos(baseAngle) * maxLeafLen * 0.4, currY + leafHang);
-                    ctx.stroke();
+                    ctx.moveTo(needleX, needleY);
+                    ctx.lineTo(needleX - Math.sin(baseAngle) * needleLen * 0.5,
+                               needleY + Math.cos(baseAngle) * needleLen * 0.5);
                 }
+                ctx.stroke();
             }
 
             ctx.restore();
@@ -406,129 +720,24 @@
 
         function drawScene() {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-            // 1. Sky
             drawSunsetGradient();
 
-            // 2. GTA VI Palm composition matching the official artwork:
+            // Background mid-palms
+            drawPalmTree(canvas.width * 0.08, 0.42, 0.5, '#3d164f', 0.65);
+            drawPalmTree(canvas.width * 0.22, 0.48, -0.3, '#3d164f', 0.7);
+            drawPalmTree(canvas.width * 0.88, 0.45, -0.4, '#3d164f', 0.6);
 
-            // Background mid-palms (smaller, warmer purple, left)
-            drawGta6Palm(canvas.width * 0.08, 0.42, 0.5, '#3d164f', 0.65);
-            drawGta6Palm(canvas.width * 0.22, 0.48, -0.3, '#3d164f', 0.7);
-
-            // Background palm right
-            drawGta6Palm(canvas.width * 0.88, 0.45, -0.4, '#3d164f', 0.6);
-
-            // Main Foreground Palm Left (Tall, leaning right towards center)
-            drawGta6Palm(canvas.width * 0.14, 0.72, 0.8, '#250a32', 1.0);
-
-            // Main Foreground Palm Right (Very tall, leaning left)
-            drawGta6Palm(canvas.width * 0.78, 0.82, -0.7, '#250a32', 1.0);
+            // Main foreground palms
+            drawPalmTree(canvas.width * 0.14, 0.72, 0.8, '#250a32', 1.0);
+            drawPalmTree(canvas.width * 0.78, 0.82, -0.7, '#250a32', 1.0);
         }
 
         resizeCanvas();
         window.addEventListener('resize', resizeCanvas);
-    </script>
 
-    <script>
-        let citiesData = [];
-        let selectedCity = null;
-
-        const villeInput = document.getElementById('ville-input');
-        const suggestions = document.getElementById('suggestions');
-        const surfaceSlider = document.getElementById('surface');
-        const surfaceValue = document.getElementById('surface-value');
-        const rentResult = document.getElementById('rent-result');
-        const priceValue = document.getElementById('price-value');
-        const pricePerM2 = document.getElementById('price-per-m2');
-
-        // Load cities from JSON
-        fetch('villes.json')
-            .then(response => response.json())
-            .then(data => {
-                citiesData = data;
-            })
-            .catch(error => {
-                console.error('Error loading cities:', error);
-            });
-
-        function calculateRent() {
-            const surface = parseInt(surfaceSlider.value);
-            const pricePerM2 = selectedCity ? selectedCity.prix : 12.50;
-
-            // Calculate rent (price/m² * surface)
-            const rent = pricePerM2 * surface;
-
-            // Format with space as thousands separator
-            const formattedRent = rent.toLocaleString('fr-FR', {
-                style: 'currency',
-                currency: 'EUR',
-                minimumFractionDigits: 0,
-                maximumFractionDigits: 0
-            });
-
-            // Update display
-            rentResult.textContent = formattedRent;
-            priceValue.textContent = pricePerM2.toFixed(2) + ' €';
-            pricePerM2.textContent = pricePerM2.toFixed(2) + ' €/m²';
-        }
-
-        function filterCities(query) {
-            suggestions.innerHTML = '';
-
-            if (!query || citiesData.length === 0) {
-                suggestions.style.display = 'none';
-                return;
-            }
-
-            const filtered = citiesData.filter(city =>
-                city.nom.toLowerCase().includes(query.toLowerCase())
-            ).slice(0, 10); // Limit to 10 results
-
-            if (filtered.length === 0) {
-                suggestions.style.display = 'none';
-                return;
-            }
-
-            filtered.forEach(city => {
-                const item = document.createElement('div');
-                item.className = 'suggestion-item';
-                item.innerHTML = `
-                    <span>${city.nom}</span>
-                    <span class="suggestion-price">${city.prix.toFixed(2)} €/m²</span>
-                `;
-                item.addEventListener('click', () => {
-                    selectedCity = city;
-                    villeInput.value = city.nom;
-                    suggestions.innerHTML = '';
-                    suggestions.style.display = 'none';
-                    calculateRent();
-                });
-                suggestions.appendChild(item);
-            });
-
-            suggestions.style.display = 'block';
-        }
-
-        // Event listeners
-        villeInput.addEventListener('input', function() {
-            filterCities(this.value);
-        });
-
-        surfaceSlider.addEventListener('input', function() {
-            surfaceValue.textContent = this.value;
-            calculateRent();
-        });
-
-        // Hide suggestions when clicking outside
-        document.addEventListener('click', function(e) {
-            if (!villeInput.contains(e.target) && !suggestions.contains(e.target)) {
-                suggestions.style.display = 'none';
-            }
-        });
-
-        // Initial calculation
+        // Initial render
         calculateRent();
+        genererPalmares();
     </script>
 </body>
 </html>
