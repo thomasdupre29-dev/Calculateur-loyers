@@ -120,6 +120,18 @@
             border-color: #2980b9;
         }
 
+        .surface-labels {
+            display: flex;
+            gap: 8px;
+            margin-top: 6px;
+            justify-content: space-around;
+        }
+
+        .surface-label {
+            font-size: 11px;
+            color: #64748b;
+        }
+
         .autocomplete-suggestions {
             position: absolute;
             left: 0;
@@ -399,6 +411,47 @@
                 padding: 20px;
             }
         }
+
+        /* Onglets Top 10 loyers */
+        .tab-container {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 8px 12px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #475569;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: center;
+        }
+
+        .tab-btn:hover {
+            background: #e2e8f0;
+            border-color: #94a3b8;
+            color: #1e293b;
+        }
+
+        .tab-btn.active {
+            background: #3498db;
+            color: white;
+            border-color: #2980b9;
+        }
+
+        .classement-item {
+            cursor: pointer;
+        }
+
+        .classement-item:hover {
+            background: rgba(0, 0, 0, 0.05);
+        }
     </style>
 </head>
 <body>
@@ -425,6 +478,12 @@
                 <button class="surface-btn" data-size="40">40</button>
                 <button class="surface-btn" data-size="60">60</button>
                 <button class="surface-btn" data-size="85">85</button>
+            </div>
+            <div class="surface-labels">
+                <span class="surface-label">T1</span>
+                <span class="surface-label">T2</span>
+                <span class="surface-label">T3</span>
+                <span class="surface-label">T4</span>
             </div>
         </div>
 
@@ -460,17 +519,12 @@
                 <span class="classement-toggle" id="classement-toggle">▼</span>
             </div>
             <div class="classement-content" id="classement-content">
-                <div class="classement-inner">
-                    <div class="classement-column">
-                        <div class="classement-col-title">Plus chers</div>
-                        <div id="classement-chers"></div>
-                    </div>
-                    <div class="classement-divider"></div>
-                    <div class="classement-column">
-                        <div class="classement-col-title">Moins chers</div>
-                        <div id="classement-mers"></div>
-                    </div>
+                <!-- Onglets -->
+                <div class="tab-container">
+                    <button class="tab-btn active" id="tab-chers">PLUS CHERS</button>
+                    <button class="tab-btn" id="tab-mers">MOINS CHERS</button>
                 </div>
+                <div id="tab-content"></div>
             </div>
         </div>
     </div>
@@ -680,10 +734,15 @@
         }
 
         // ============= 7. CLASSEMENT DISCRET DES LOYERS =============
-        const classementChersEl = document.getElementById('classement-chers');
-        const classementMersEl = document.getElementById('classement-mers');
+        const tabContentEl = document.getElementById('tab-content');
+        const tabChersBtn = document.getElementById('tab-chers');
+        const tabMersBtn = document.getElementById('tab-mers');
         const classementToggle = document.getElementById('classement-toggle');
         const classementContent = document.getElementById('classement-content');
+
+        // Stocker les données triées pour les deux catégories
+        let top10Cheres = [];
+        let top10Meres = [];
 
         function genererPalmares() {
             if (!communesData || communesData.length === 0) return;
@@ -691,26 +750,38 @@
             // Filtrer > 7 500 habitants (population ou nbobs comme proxy)
             const citiesGt7500 = communesData.filter(c => (c.population && c.population > 7500) || (!c.population && c.nbobs > 7500));
 
-            // Trier sans muter le tableau d'origine
-            const top10Cheres = [...citiesGt7500].sort((a, b) => b.prix - a.prix).slice(0, 10);
-            const top10Meres = [...citiesGt7500].sort((a, b) => a.prix - b.prix).slice(0, 10);
+            // Trier sans muter le tableau d'origine - on utilise spread [...]
+            top10Cheres = [...citiesGt7500].sort((a, b) => b.prix - a.prix).slice(0, 10);
+            top10Meres = [...citiesGt7500].sort((a, b) => a.prix - b.prix).slice(0, 10);
 
-            function renderList(items, container) {
-                container.innerHTML = '';
-                items.forEach((city, idx) => {
-                    const div = document.createElement('div');
-                    div.className = 'classement-item';
-                    div.innerHTML = `
-                        <span class="cl-rank">${idx + 1}</span>
-                        <span class="cl-name" onclick="selectionnerVille('${city.nom}')">${city.nom}</span>
-                        <span class="cl-prix">${city.prix.toFixed(2)} €/m²</span>
-                    `;
-                    container.appendChild(div);
+            // Afficher par défaut les villes les plus chères
+            afficherClassement('chers');
+        }
+
+        function afficherClassement(type) {
+            const items = type === 'chers' ? top10Cheres : top10Meres;
+            const title = type === 'chers' ? 'PLUS CHERS' : 'MOINS CHERS';
+
+            tabContentEl.innerHTML = '';
+
+            items.forEach((city, idx) => {
+                const div = document.createElement('div');
+                div.className = 'classement-item';
+                div.innerHTML = `
+                    <span class="cl-rank">${idx + 1}</span>
+                    <span class="cl-name" data-city="${city.nom}">${city.nom}</span>
+                    <span class="cl-prix">${city.prix.toFixed(2)} €/m² (${(city.prix * 60).toLocaleString('fr-FR')} € pour 60 m²)</span>
+                `;
+                tabContentEl.appendChild(div);
+            });
+
+            // Ajouter les écouteurs pour le clic sur les villes
+            tabContentEl.querySelectorAll('.cl-name').forEach(el => {
+                el.addEventListener('click', function() {
+                    const nomVille = this.getAttribute('data-city');
+                    selectionnerVille(nomVille);
                 });
-            }
-
-            renderList(top10Cheres, classementChersEl);
-            renderList(top10Meres, classementMersEl);
+            });
         }
 
         window.selectionnerVille = function(nomVille) {
@@ -735,6 +806,19 @@
                 this.classList.remove('open');
                 this.textContent = '▼';
             }
+        });
+
+        // Gestion des onglets
+        tabChersBtn.addEventListener('click', function() {
+            tabChersBtn.classList.add('active');
+            tabMersBtn.classList.remove('active');
+            afficherClassement('chers');
+        });
+
+        tabMersBtn.addEventListener('click', function() {
+            tabMersBtn.classList.add('active');
+            tabChersBtn.classList.remove('active');
+            afficherClassement('mers');
         });
 
         // ============= 6. ÉVÉNEMENTS =============
